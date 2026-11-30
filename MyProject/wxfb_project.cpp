@@ -15,7 +15,27 @@ BasePrincipal::BasePrincipal( wxWindow* parent, wxWindowID id, const wxString& t
 	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOW ) );
 
 	wxBoxSizer* bSizer2;
-	bSizer2 = new wxBoxSizer( wxVERTICAL );
+	bSizer2 = new wxBoxSizer( wxHORIZONTAL );
+
+	wxBoxSizer* bSizer142;
+	bSizer142 = new wxBoxSizer( wxVERTICAL );
+
+	wxBoxSizer* bSizer145;
+	bSizer145 = new wxBoxSizer( wxVERTICAL );
+
+	m_bitmap1 = new wxStaticBitmap( this, wxID_ANY, wxBitmap( wxT("Recursos/Ventas y Stock Simplificados.jpg"), wxBITMAP_TYPE_ANY ), wxDefaultPosition, wxSize( 1,1 ), 0 );
+	m_bitmap1->SetMaxSize( wxSize( 2000,500 ) );
+
+	bSizer145->Add( m_bitmap1, 1, wxEXPAND, 0 );
+
+
+	bSizer142->Add( bSizer145, 1, wxEXPAND, 5 );
+
+
+	bSizer2->Add( bSizer142, 1, wxEXPAND, 5 );
+
+	wxBoxSizer* bSizer144;
+	bSizer144 = new wxBoxSizer( wxVERTICAL );
 
 	wxBoxSizer* bSizer3;
 	bSizer3 = new wxBoxSizer( wxVERTICAL );
@@ -28,7 +48,10 @@ BasePrincipal::BasePrincipal( wxWindow* parent, wxWindowID id, const wxString& t
 	bSizer3->Add( m_staticText2, 0, wxTOP|wxALIGN_CENTER_HORIZONTAL, 60 );
 
 
-	bSizer2->Add( bSizer3, 0, wxEXPAND, 5 );
+	bSizer144->Add( bSizer3, 0, wxEXPAND, 5 );
+
+	wxBoxSizer* bSizer143;
+	bSizer143 = new wxBoxSizer( wxVERTICAL );
 
 	wxBoxSizer* bSizer5;
 	bSizer5 = new wxBoxSizer( wxHORIZONTAL );
@@ -40,7 +63,13 @@ BasePrincipal::BasePrincipal( wxWindow* parent, wxWindowID id, const wxString& t
 	bSizer5->Add( m_admin, 1, wxALIGN_CENTER_VERTICAL, 25 );
 
 
-	bSizer2->Add( bSizer5, 0, wxALIGN_CENTER_HORIZONTAL, 50 );
+	bSizer143->Add( bSizer5, 0, wxALIGN_CENTER_HORIZONTAL, 50 );
+
+
+	bSizer144->Add( bSizer143, 1, wxEXPAND, 5 );
+
+
+	bSizer2->Add( bSizer144, 1, wxEXPAND, 5 );
 
 
 	this->SetSizer( bSizer2 );
