@@ -11,7 +11,7 @@
 
 BasePrincipal::BasePrincipal( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxFrame( parent, id, title, pos, size, style )
 {
-	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+	this->SetSizeHints( wxDefaultSize, wxSize( 1000,450 ) );
 	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOW ) );
 
 	wxBoxSizer* bSizer2;
@@ -45,7 +45,7 @@ BasePrincipal::BasePrincipal( wxWindow* parent, wxWindowID id, const wxString& t
 	m_staticText2->SetFont( wxFont( 18, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD, false, wxT("Arial") ) );
 	m_staticText2->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOW ) );
 
-	bSizer3->Add( m_staticText2, 0, wxTOP|wxALIGN_CENTER_HORIZONTAL, 60 );
+	bSizer3->Add( m_staticText2, 0, wxTOP|wxALIGN_CENTER_HORIZONTAL, 150 );
 
 
 	bSizer144->Add( bSizer3, 0, wxEXPAND, 5 );
@@ -92,7 +92,7 @@ BasePrincipal::~BasePrincipal()
 
 BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxFrame( parent, id, title, pos, size, style )
 {
-	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+	this->SetSizeHints( wxDefaultSize, wxSize( 1000,450 ) );
 	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOW ) );
 
 	wxBoxSizer* bSizer4;
@@ -174,10 +174,12 @@ BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, c
 
 	// Cell Defaults
 	m_TablaClientesVend->SetDefaultCellAlignment( wxALIGN_LEFT, wxALIGN_TOP );
-	bSizer10->Add( m_TablaClientesVend, 1, wxALL, 5 );
+	m_TablaClientesVend->SetMaxSize( wxSize( 1000,200 ) );
+
+	bSizer10->Add( m_TablaClientesVend, 1, wxALL, 1 );
 
 
-	bSizer4->Add( bSizer10, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
+	bSizer4->Add( bSizer10, 1, wxALIGN_CENTER_HORIZONTAL, 5 );
 
 	wxBoxSizer* bSizer11;
 	bSizer11 = new wxBoxSizer( wxHORIZONTAL );
@@ -186,7 +188,7 @@ BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, c
 	bSizer11->Add( m_BotonVolverVend, 0, wxALL, 5 );
 
 
-	bSizer4->Add( bSizer11, 0, 0, 5 );
+	bSizer4->Add( bSizer11, 1, wxEXPAND, 5 );
 
 
 	this->SetSizer( bSizer4 );
@@ -219,7 +221,7 @@ BaseMenuPrincipalVend::~BaseMenuPrincipalVend()
 
 BaseStockVend::BaseStockVend( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxFrame( parent, id, title, pos, size, style )
 {
-	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+	this->SetSizeHints( wxDefaultSize, wxSize( 1000,450 ) );
 	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOW ) );
 
 	wxBoxSizer* bSizer11;

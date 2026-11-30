@@ -84,7 +84,7 @@ class BaseMenuPrincipalVend : public wxFrame
 
 	public:
 
-		BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor - Menu Principal"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor - Menu Principal"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 1000,450 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseMenuPrincipalVend();
 
@@ -108,7 +108,7 @@ class BaseStockVend : public wxFrame
 
 	public:
 
-		BaseStockVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor - Stock"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseStockVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor - Stock"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 1000,450 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseStockVend();
 
