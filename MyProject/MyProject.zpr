@@ -32,7 +32,7 @@ hide_symbols=1
 cursor=250:1
 [source]
 path=HijaMenuPrincipalVend.cpp
-cursor=91:1
+cursor=105:1
 open=true
 [source]
 path=HijaStockVend.cpp
@@ -121,7 +121,7 @@ cursor=8:20
 path=wxfb_project.h
 readonly=1
 hide_symbols=1
-cursor=652:0
+cursor=651:0
 open=true
 [header]
 path=HijaMenuPrincipalVend.h

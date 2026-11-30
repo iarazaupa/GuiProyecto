@@ -1456,7 +1456,7 @@ BaseMenuAdmin::BaseMenuAdmin( wxWindow* parent, wxWindowID id, const wxString& t
 	m_BotonVerListClienteAdmin = new wxButton( this, wxID_ANY, wxT("Ver Lista Clientes"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer101->Add( m_BotonVerListClienteAdmin, 0, wxALL, 5 );
 
-	m_BotonQuitarProdAdmin = new wxButton( this, wxID_ANY, wxT("Quitar Producto"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_BotonQuitarProdAdmin = new wxButton( this, wxID_ANY, wxT("Eliminar Producto"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer101->Add( m_BotonQuitarProdAdmin, 0, wxALL, 5 );
 
 	m_BotonVerVentasAdmin = new wxButton( this, wxID_ANY, wxT("Ver Ventas"), wxDefaultPosition, wxDefaultSize, 0 );
@@ -1473,9 +1473,6 @@ BaseMenuAdmin::BaseMenuAdmin( wxWindow* parent, wxWindowID id, const wxString& t
 
 	m_BotonVerListProdAdmin = new wxButton( this, wxID_ANY, wxT("Ver Lista Productos"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer102->Add( m_BotonVerListProdAdmin, 0, wxALL, 5 );
-
-	m_BotonEliminarCategoriaAdmin = new wxButton( this, wxID_ANY, wxT("Eliminar Categoria"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer102->Add( m_BotonEliminarCategoriaAdmin, 0, wxALL, 5 );
 
 	m_BotonEditarProductoAdmin = new wxButton( this, wxID_ANY, wxT("Editar Producto"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer102->Add( m_BotonEditarProductoAdmin, 0, wxALL, 5 );

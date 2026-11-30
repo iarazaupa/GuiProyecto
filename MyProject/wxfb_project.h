@@ -429,7 +429,6 @@ class BaseMenuAdmin : public wxFrame
 		wxButton* m_BotonVerVentasAdmin;
 		wxButton* m_BotonAggProdAdmin;
 		wxButton* m_BotonVerListProdAdmin;
-		wxButton* m_BotonEliminarCategoriaAdmin;
 		wxButton* m_BotonEditarProductoAdmin;
 		wxButton* m_BotonMenuPrincipalAdmin;
 
