@@ -1,8 +1,5 @@
 #include "HijaAdministradorContrasenia.h"
 #include <wx/msgdlg.h>
-#include "HijaMenuAdmin.h"
-
-
 
 HijaAdministradorContrasenia::HijaAdministradorContrasenia(Sistema *sistema)
 	: BaseAdministradorContrasenia(nullptr), m_sistema(sistema)
@@ -10,28 +7,20 @@ HijaAdministradorContrasenia::HijaAdministradorContrasenia(Sistema *sistema)
 	m_botonIngresarAdmin->SetDefault();
 }
 
-
-
 HijaAdministradorContrasenia::~HijaAdministradorContrasenia() {
 	
 }
 
 void HijaAdministradorContrasenia::ClickBotonIngresar( wxCommandEvent& event )  {
-	
 	std::string password = m_textIngreseContraseniaAdmin->GetValue().ToStdString();
 	
 	if (m_sistema->verificarPassword(password))
 	{
-		HijaMenuAdmin *win = new HijaMenuAdmin(m_sistema);
-		win->Show();
-		wxMessageBox("ContraseÒa correcta");
-		this->Hide();
-		
+		wxMessageBox(wxString::FromUTF8("Contrase√±a correcta"));
+		EndModal(wxID_OK);
 	}
 	else
 	{
-		wxMessageBox("ContraseÒa incorrecta");
+		wxMessageBox(wxString::FromUTF8("Contrase√±a incorrecta"));
 	}
-	
 }
-
