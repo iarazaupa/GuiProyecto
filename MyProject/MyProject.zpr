@@ -16,7 +16,7 @@ tab_use_spaces=0
 explorer_path=.
 inspection_improving_template=wxString|>printf "%ls",${EXP}.m_impl._M_data()
 inherits_from=
-current_source=HijaMVQuitarProd.h
+current_source=Sistema.cpp
 path_char=\
 [source]
 path=Application.cpp
@@ -72,7 +72,7 @@ path=Producto.cpp
 cursor=206:0
 [source]
 path=Sistema.cpp
-cursor=285:15
+cursor=309:28
 open=true
 [source]
 path=Stock.cpp
