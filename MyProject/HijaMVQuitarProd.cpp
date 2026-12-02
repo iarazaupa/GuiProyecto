@@ -5,7 +5,7 @@
 #include "Producto.h"
 #include <wx/msgdlg.h>
 
-HijaMVQuitarProd::HijaMVQuitarProd(Sistema *sistema, Venta *venta) : BaseMVQuitarProd(nullptr),m_sistema(sistema),m_venta(venta){
+HijaMVQuitarProd::HijaMVQuitarProd(wxWindow *parent, Sistema *sistema, Venta *venta) : BaseMVQuitarProd(parent),m_sistema(sistema),m_venta(venta){
 	m_TablaQuitarProdVend->EnableEditing(false);
 	CargarGrilla();
 }

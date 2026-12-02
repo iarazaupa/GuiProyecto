@@ -15,7 +15,7 @@ protected:
 	void ClickEnCelda( wxGridEvent& event )  override;
 	
 public:
-	HijaMVQuitarProd(Sistema *sistema, Venta *venta);
+	HijaMVQuitarProd(wxWindow *parent, Sistema *sistema, Venta *venta);
 	void CargarGrilla();
 	~HijaMVQuitarProd();
 };

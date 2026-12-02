@@ -65,10 +65,6 @@ HijaEditarProducto::~HijaEditarProducto() {
 	
 }
 
-
-
-
-
 void HijaEditarProducto::ClickEnFila(wxGridEvent& event)
 {
 	int fila = event.GetRow();

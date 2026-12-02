@@ -17,7 +17,7 @@ protected:
 	void ClickBotonAggProducto( wxCommandEvent& event )  override;
 	
 public:
-	HijaMVAggProductoVend(Sistema *sistema, Venta *venta);
+	HijaMVAggProductoVend(wxWindow *parent, Sistema *sistema, Venta *venta);
 	void CargarGrillaProductos();
 	~HijaMVAggProductoVend();
 };

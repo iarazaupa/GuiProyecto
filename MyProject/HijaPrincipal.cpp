@@ -16,7 +16,7 @@ void HijaPrincipal::ClickBotonVendedor( wxCommandEvent& event )  {
 	HijaMenuPrincipalVend *win = new HijaMenuPrincipalVend(m_sistema);
 	win->Show();
 	
-	this->Hide();
+	this->Close();
 }
 
 void HijaPrincipal::ClickBotonAdministrador( wxCommandEvent& event )  {

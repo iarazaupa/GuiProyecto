@@ -3,7 +3,7 @@
 #include "Sistema.h"
 #include <wx/msgdlg.h>
 
-HijaMVAggProductoVend::HijaMVAggProductoVend(Sistema *sistema, Venta *venta): BaseMVAggProductoVend(nullptr), m_sistema(sistema), m_venta(venta), m_producto(nullptr){
+HijaMVAggProductoVend::HijaMVAggProductoVend(wxWindow *parent, Sistema *sistema, Venta *venta): BaseMVAggProductoVend(parent), m_sistema(sistema), m_venta(venta), m_producto(nullptr){
 
 	CargarGrillaProductos();
 	

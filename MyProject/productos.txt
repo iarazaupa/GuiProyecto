@@ -3,4 +3,4 @@
 2;camionero;;11000;0
 3;Mate Acero;calabaza;7000;5
 435;mate animal print;calabaza;30000;2
-134;Mate de alg;Mate Algarrobo;9000;4
+134;Mate de alg;Mate Algarrobo;9000;3

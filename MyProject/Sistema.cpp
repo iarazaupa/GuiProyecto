@@ -288,10 +288,8 @@ vector<Venta> Sistema::VerVentas() {
 
 //Ver productos con stock bajo
 vector<Producto> Sistema::StockBajo() {
-	vector<Producto> stockBajo = m_stock.VerificarStockBajo();
-	
-	return stockBajo;
-	
+	m_stock.CargarStock();
+	return m_stock.VerificarStockBajo();
 }
 
 

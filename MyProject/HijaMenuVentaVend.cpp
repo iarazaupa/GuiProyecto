@@ -21,13 +21,23 @@ HijaMenuVentaVend::~HijaMenuVentaVend() {
 }
 
 void HijaMenuVentaVend::ClickBotonAggProducto( wxCommandEvent& event )  {
-	HijaMVAggProductoVend* ventana = new HijaMVAggProductoVend(m_sistema,m_venta);
+	this->Disable();
+	HijaMVAggProductoVend* ventana = new HijaMVAggProductoVend(this, m_sistema, m_venta);
 	ventana->Show();
+	ventana->Bind(wxEVT_CLOSE_WINDOW, [this](wxCloseEvent& e) {
+		this->Enable();
+		e.Skip();
+	});
 }
 
 void HijaMenuVentaVend::ClickBotonQuitProductoMenuVentaVendOnButtonClick( wxCommandEvent& event )  {
-	HijaMVQuitarProd *win = new HijaMVQuitarProd(m_sistema,m_venta);
+	this->Disable();
+	HijaMVQuitarProd *win = new HijaMVQuitarProd(this, m_sistema, m_venta);
 	win->Show();
+	win->Bind(wxEVT_CLOSE_WINDOW, [this](wxCloseEvent& e) {
+		this->Enable();
+		e.Skip();
+	});
 }
 
 void HijaMenuVentaVend::ClickBotonTicket( wxCommandEvent& event ) {
