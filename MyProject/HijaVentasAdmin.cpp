@@ -1,8 +1,9 @@
 #include "HijaVentasAdmin.h"
 
-HijaVentasAdmin::HijaVentasAdmin(Sistema *sistema)
-	: BaseVentasAdmin(nullptr), m_sistema(sistema)
-{
+HijaVentasAdmin::HijaVentasAdmin(wxWindow *parent, Sistema *sistema)
+	: BaseVentasAdmin(parent), m_sistema(sistema), m_padre(parent) {
+	
+	Bind(wxEVT_CLOSE_WINDOW, &HijaVentasAdmin::AlCerrar, this);
 	m_GridVentasAdmin->EnableEditing(false);
 	
 	if (m_GridVentasAdmin->GetNumberRows() > 0) {
@@ -38,6 +39,11 @@ HijaVentasAdmin::HijaVentasAdmin(Sistema *sistema)
 	}
 	
 	m_GridVentasAdmin->AutoSizeColumns();
+}
+void HijaVentasAdmin::AlCerrar(wxCloseEvent& event)
+{
+	m_padre->Enable();
+	event.Skip();
 }
 
 HijaVentasAdmin::~HijaVentasAdmin() {

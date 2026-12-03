@@ -1,7 +1,11 @@
 #include "HijaListClienteAdmin.h"
 #include "Sistema.h"
 
-HijaListClienteAdmin::HijaListClienteAdmin(Sistema *sistema) : BaseListClienteAdmin(nullptr), m_sistema(sistema) {
+HijaListClienteAdmin::HijaListClienteAdmin(wxWindow *parent, Sistema *sistema)
+	: BaseListClienteAdmin(parent), m_sistema(sistema), m_padre(parent) {
+	
+	Bind(wxEVT_CLOSE_WINDOW, &HijaListClienteAdmin::AlCerrar, this);
+	
 	vector<Cliente> clientes;
 	bool seLleno = m_sistema->ListarClientes(clientes);
 	
@@ -25,3 +29,8 @@ HijaListClienteAdmin::~HijaListClienteAdmin() {
 	
 }
 
+void HijaListClienteAdmin::AlCerrar(wxCloseEvent& event)
+{
+	m_padre->Enable();
+	event.Skip();
+}

@@ -60,27 +60,35 @@ HijaMenuAdmin::~HijaMenuAdmin() {
 }
 
 void HijaMenuAdmin::ClickBotonAgregarCliente( wxCommandEvent& event )  {
-	HijaAggClienteAdmin *win = new HijaAggClienteAdmin(m_sistema);
-	win->Show();
+	HijaAggClienteAdmin *win = new HijaAggClienteAdmin(this, m_sistema);
+	
+	this->Disable();
+	win->Show();;
 }
 
 void HijaMenuAdmin::ClickBotonVerListaClientes( wxCommandEvent& event )  {
-	HijaListClienteAdmin *win = new HijaListClienteAdmin(m_sistema);
-	win->Show();
+	HijaListClienteAdmin *win = new HijaListClienteAdmin(this, m_sistema);
+	
+	this->Disable();
+	win->Show();;
 }
 
 void HijaMenuAdmin::ClickBotonAggProducto( wxCommandEvent& event )  {
-	HijaAggProductoAdmin *win = new HijaAggProductoAdmin(m_sistema);
+	HijaAggProductoAdmin *win = new HijaAggProductoAdmin(this, m_sistema);
+	
+	this->Disable();
 	win->Show();
 }
 
 void HijaMenuAdmin::ClickBotonListaProductos( wxCommandEvent& event )  {
-	HijaListProdAdmin *win = new HijaListProdAdmin(m_sistema);
+	HijaListProdAdmin *win = new HijaListProdAdmin(this, m_sistema);
+	this->Disable();
 	win->Show();
 }
 
 void HijaMenuAdmin::ClickBotonEditarProducto( wxCommandEvent& event )  {
-	HijaEditarProducto *win = new HijaEditarProducto(m_sistema);
+	HijaEditarProducto *win = new HijaEditarProducto(this,m_sistema);
+	this->Disable();
 	win->Show();
 }
 
@@ -91,12 +99,17 @@ void HijaMenuAdmin::ClickBtnMenuPrin( wxCommandEvent& event )  {
 }
 
 void HijaMenuAdmin::ClickBotonQuitarProducto( wxCommandEvent& event )  {
-	HijaQuitarProductoAdmin *win = new HijaQuitarProductoAdmin(m_sistema);
+	HijaQuitarProductoAdmin *win = new HijaQuitarProductoAdmin(this, m_sistema);
+	
+	this->Disable();
 	win->Show();
 }
 
 void HijaMenuAdmin::ClickBotonVerVentas( wxCommandEvent& event ) {
-	HijaVentasAdmin *win = new HijaVentasAdmin(m_sistema);
+	HijaVentasAdmin *win = new HijaVentasAdmin(this, m_sistema);
+	
+	this->Disable();
 	win->Show();
 }
+
 

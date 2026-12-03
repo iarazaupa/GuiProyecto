@@ -2,8 +2,10 @@
 #include "Sistema.h"
 #include <wx/msgdlg.h>
 
-HijaAggClienteAdmin::HijaAggClienteAdmin(Sistema *sistema) : BaseAggClienteAdmin(nullptr), m_sistema(sistema) {
+HijaAggClienteAdmin::HijaAggClienteAdmin(wxWindow *parent, Sistema *sistema)
+	: BaseAggClienteAdmin(parent), m_sistema(sistema), m_padre(parent) {
 	
+	Bind(wxEVT_CLOSE_WINDOW, &HijaAggClienteAdmin::AlCerrar, this);
 }
 
 HijaAggClienteAdmin::~HijaAggClienteAdmin() {
@@ -39,4 +41,9 @@ void HijaAggClienteAdmin::ClickBtnAggClienteAdmin(wxCommandEvent& event)
 	m_textNomAggClienteAdmin->Clear();
 	m_textEmailAggClienteVend->Clear();
 	m_textTelAggClienteAdmin->Clear();
+}
+void HijaAggClienteAdmin::AlCerrar(wxCloseEvent& event)
+{
+	m_padre->Enable();
+	event.Skip();
 }

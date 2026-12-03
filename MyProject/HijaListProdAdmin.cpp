@@ -1,7 +1,10 @@
 #include "HijaListProdAdmin.h"
 #include "Sistema.h"
 
-HijaListProdAdmin::HijaListProdAdmin(Sistema *sistema) : BaseListProdAdmin(nullptr), m_sistema(sistema) {
+HijaListProdAdmin::HijaListProdAdmin(wxWindow *parent, Sistema *sistema)
+	: BaseListProdAdmin(parent), m_sistema(sistema), m_padre(parent)
+{
+	Bind(wxEVT_CLOSE_WINDOW, &HijaListProdAdmin::AlCerrar, this);
 	vector<Producto> productos;
 	bool seLleno = m_sistema->ListarProductos(productos);
 	
@@ -16,6 +19,11 @@ HijaListProdAdmin::HijaListProdAdmin(Sistema *sistema) : BaseListProdAdmin(nullp
 		m_GridListProdAdmin->SetCellValue(i, 3, wxString::Format("%.2f", p.GetPrecio()));
 		m_GridListProdAdmin->SetCellValue(i, 4, wxString::Format("%d", p.GetStock()));
 	}
+}
+void HijaListProdAdmin::AlCerrar(wxCloseEvent& event)
+{
+	m_padre->Enable();
+	event.Skip();
 }
 
 HijaListProdAdmin::~HijaListProdAdmin() {

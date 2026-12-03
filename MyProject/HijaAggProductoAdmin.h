@@ -7,11 +7,13 @@ class HijaAggProductoAdmin : public BaseAggProductoAdmin {
 	
 private:
 	Sistema *m_sistema;
+	wxWindow *m_padre;
 protected:
 	void ClickBotonAgg( wxCommandEvent& event )  override;
+	void AlCerrar(wxCloseEvent& event);
 	
 public:
-	HijaAggProductoAdmin(Sistema *sistema);
+	HijaAggProductoAdmin(wxWindow *parent,Sistema *sistema);
 	~HijaAggProductoAdmin();
 };
 

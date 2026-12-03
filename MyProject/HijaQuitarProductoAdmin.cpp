@@ -1,7 +1,10 @@
 #include "HijaQuitarProductoAdmin.h"
 #include <wx/msgdlg.h>
 
-HijaQuitarProductoAdmin::HijaQuitarProductoAdmin(Sistema *sistema) : BaseQuitarProductoAdmin(nullptr), m_sistema(sistema), m_idProductoSeleccionado(-1) {
+HijaQuitarProductoAdmin::HijaQuitarProductoAdmin(wxWindow *parent, Sistema *sistema)
+	: BaseQuitarProductoAdmin(parent), m_sistema(sistema), m_padre(parent) {
+	
+	Bind(wxEVT_CLOSE_WINDOW, &HijaQuitarProductoAdmin::AlCerrar, this);
 	m_GridQuitarProducAdmin->EnableEditing(false);
 	CargarTabla();
 }
@@ -58,4 +61,10 @@ void HijaQuitarProductoAdmin::ClickBotonEliminar(wxCommandEvent& event) {
 	} else {
 		wxMessageBox("No se pudo eliminar el producto.");
 	}
+}
+
+void HijaQuitarProductoAdmin::AlCerrar(wxCloseEvent& event)
+{
+	m_padre->Enable();
+	event.Skip();
 }

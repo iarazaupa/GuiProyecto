@@ -7,13 +7,16 @@ class HijaEditarProducto : public BaseEditarProducto {
 	
 private:
 	Sistema *m_sistema;
+	wxWindow *m_padre;
+	
 	int m_idProductoSeleccionado = -1;
 protected:
+	void AlCerrar(wxCloseEvent& event);
 	void ClickBotonGuardar( wxCommandEvent& event )  override;
 	void ClickEnFila( wxGridEvent& event )  override;
 	
 public:
-	HijaEditarProducto(Sistema *sistema);
+	HijaEditarProducto(wxWindow *parent,Sistema *sistema);
 	void CargarCategorias();
 	void CargarTabla();
 	

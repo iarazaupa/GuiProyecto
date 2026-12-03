@@ -2,7 +2,10 @@
 #include "Sistema.h"
 #include <wx/msgdlg.h>
 
-HijaAggProductoAdmin::HijaAggProductoAdmin(Sistema *sistema) : BaseAggProductoAdmin(nullptr), m_sistema(sistema) {
+HijaAggProductoAdmin::HijaAggProductoAdmin(wxWindow *parent, Sistema *sistema)
+	: BaseAggProductoAdmin(parent), m_sistema(sistema), m_padre(parent) {
+	
+	Bind(wxEVT_CLOSE_WINDOW, &HijaAggProductoAdmin::AlCerrar, this);
 	vector<string> categorias = m_sistema->ObtenerCategorias();
 	
 	for(int i=0;i<categorias.size();i++) { 
@@ -44,5 +47,10 @@ void HijaAggProductoAdmin::ClickBotonAgg( wxCommandEvent& event )  {
 	}
 	
 	wxMessageBox("Producto agregado correctamente");
+}
+void HijaAggProductoAdmin::AlCerrar(wxCloseEvent& event)
+{
+	m_padre->Enable();
+	event.Skip();
 }
 

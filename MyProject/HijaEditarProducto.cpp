@@ -53,13 +53,18 @@ void HijaEditarProducto::CargarCategorias()
 	}
 }
 
-HijaEditarProducto::HijaEditarProducto(Sistema *sistema): BaseEditarProducto(nullptr), m_sistema(sistema)
+HijaEditarProducto::HijaEditarProducto(wxWindow *parent,Sistema *sistema): BaseEditarProducto(parent), m_sistema(sistema), m_padre(parent)
 {
+	Bind(wxEVT_CLOSE_WINDOW, &HijaEditarProducto::AlCerrar, this);
 	CargarCategorias();
 	CargarTabla();
 }
 
-
+void HijaEditarProducto::AlCerrar(wxCloseEvent& event)
+{
+	m_padre->Enable();
+	event.Skip();
+}
 
 HijaEditarProducto::~HijaEditarProducto() {
 	

@@ -7,13 +7,15 @@ class HijaAggClienteAdmin : public BaseAggClienteAdmin {
 	
 private:
 	Sistema *m_sistema;
+	wxWindow *m_padre;
+	
 protected:
-	void ClickBtnAggClienteAdmin( wxCommandEvent& event )  override;
+	void ClickBtnAggClienteAdmin(wxCommandEvent& event) override;
+	void AlCerrar(wxCloseEvent& event);
 	
 public:
-	HijaAggClienteAdmin(Sistema *sistema);
+	HijaAggClienteAdmin(wxWindow *parent, Sistema *sistema);
 	~HijaAggClienteAdmin();
 };
 
 #endif
-

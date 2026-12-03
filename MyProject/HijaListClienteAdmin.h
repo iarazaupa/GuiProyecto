@@ -2,18 +2,19 @@
 #define HIJALISTCLIENTEADMIN_H
 #include "wxfb_project.h"
 #include "Sistema.h"
-#include "HijaListClienteAdmin.h"
 
 class HijaListClienteAdmin : public BaseListClienteAdmin {
 	
 private:
 	Sistema *m_sistema;
+	wxWindow *m_padre;
+	
 protected:
+	void AlCerrar(wxCloseEvent& event);
 	
 public:
-	HijaListClienteAdmin(Sistema *sistema);
+	HijaListClienteAdmin(wxWindow *parent, Sistema *sistema);
 	~HijaListClienteAdmin();
 };
 
 #endif
-

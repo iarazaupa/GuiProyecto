@@ -7,10 +7,11 @@ class HijaVentasAdmin : public BaseVentasAdmin {
 	
 private:
 	Sistema *m_sistema;
+	wxWindow *m_padre;
 protected:
-	
+	void AlCerrar(wxCloseEvent& event);
 public:
-	HijaVentasAdmin(Sistema *sistema);
+	HijaVentasAdmin(wxWindow *parent,Sistema *sistema);
 	~HijaVentasAdmin();
 };
 

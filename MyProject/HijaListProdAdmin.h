@@ -7,10 +7,11 @@ class HijaListProdAdmin : public BaseListProdAdmin {
 	
 private:
 	Sistema *m_sistema;
+	wxWindow *m_padre;
 protected:
-	
+	void AlCerrar(wxCloseEvent& event);
 public:
-	HijaListProdAdmin(Sistema *sistema);
+	HijaListProdAdmin(wxWindow *parent, Sistema *sistema);
 	~HijaListProdAdmin();
 };
 
