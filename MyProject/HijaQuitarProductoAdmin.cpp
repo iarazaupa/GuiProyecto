@@ -48,7 +48,7 @@ void HijaQuitarProductoAdmin::ClickBotonEliminar(wxCommandEvent& event) {
 		return;
 	}
 	
-	int respuesta = wxMessageBox(wxString::FromUTF8("¿Seguro que desea eliminar el producto seleccionado?"),"Confirmar",
+	int respuesta = wxMessageBox(wxString::FromUTF8("\xC2\xBFSeguro que desea eliminar el producto seleccionado?"), "Confirmar",
 								 wxYES_NO | wxICON_QUESTION);
 	
 	if (respuesta != wxYES) return;

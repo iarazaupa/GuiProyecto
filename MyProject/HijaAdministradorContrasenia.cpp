@@ -16,11 +16,11 @@ void HijaAdministradorContrasenia::ClickBotonIngresar( wxCommandEvent& event )  
 	
 	if (m_sistema->verificarPassword(password))
 	{
-		wxMessageBox(wxString::FromUTF8("Contraseña correcta"));
+		wxMessageBox(wxString::FromUTF8("ContraseÃ±a correcta"));
 		EndModal(wxID_OK);
 	}
 	else
 	{
-		wxMessageBox(wxString::FromUTF8("Contraseña incorrecta"));
+		wxMessageBox(wxString::FromUTF8("ContraseÃ±a incorrecta"));
 	}
 }
