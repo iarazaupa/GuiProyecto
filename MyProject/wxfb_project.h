@@ -471,9 +471,11 @@ class BaseAggClienteAdmin : public wxFrame
 		wxStaticText* m_staticText8;
 		wxTextCtrl* m_textTelAggClienteAdmin;
 		wxButton* m_BotonAgregarAggClienteAdmin;
+		wxButton* m_buttonVolver;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void ClickBtnAggClienteAdmin( wxCommandEvent& event ) { event.Skip(); }
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -503,9 +505,11 @@ class BaseAggProductoAdmin : public wxFrame
 		wxStaticText* m_staticText8;
 		wxTextCtrl* m_TextStockAdmin;
 		wxButton* m_BotonAggAdmin;
+		wxButton* m_buttonVolver;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void ClickBotonAgg( wxCommandEvent& event ) { event.Skip(); }
+		virtual void ClickVovler( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:

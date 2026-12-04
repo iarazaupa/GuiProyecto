@@ -1641,6 +1641,9 @@ BaseAggClienteAdmin::BaseAggClienteAdmin( wxWindow* parent, wxWindowID id, const
 
 	bSizer15->Add( bSizer21, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
 
+	m_buttonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer15->Add( m_buttonVolver, 0, wxALL, 5 );
+
 
 	this->SetSizer( bSizer15 );
 	this->Layout();
@@ -1649,12 +1652,14 @@ BaseAggClienteAdmin::BaseAggClienteAdmin( wxWindow* parent, wxWindowID id, const
 
 	// Connect Events
 	m_BotonAgregarAggClienteAdmin->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggClienteAdmin::ClickBtnAggClienteAdmin ), NULL, this );
+	m_buttonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggClienteAdmin::ClickBotonVolver ), NULL, this );
 }
 
 BaseAggClienteAdmin::~BaseAggClienteAdmin()
 {
 	// Disconnect Events
 	m_BotonAgregarAggClienteAdmin->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggClienteAdmin::ClickBtnAggClienteAdmin ), NULL, this );
+	m_buttonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggClienteAdmin::ClickBotonVolver ), NULL, this );
 
 }
 
@@ -1676,7 +1681,7 @@ BaseAggProductoAdmin::BaseAggProductoAdmin( wxWindow* parent, wxWindowID id, con
 	m_staticText84->Wrap( -1 );
 	m_staticText84->SetFont( wxFont( 16, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD, false, wxT("Arial") ) );
 
-	bSizer115->Add( m_staticText84, 0, wxALL, 5 );
+	bSizer115->Add( m_staticText84, 0, wxALL, 2 );
 
 
 	bSizer117->Add( bSizer115, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
@@ -1762,6 +1767,9 @@ BaseAggProductoAdmin::BaseAggProductoAdmin( wxWindow* parent, wxWindowID id, con
 
 	bSizer114->Add( bSizer124, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
 
+	m_buttonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer114->Add( m_buttonVolver, 0, wxALL, 5 );
+
 
 	this->SetSizer( bSizer114 );
 	this->Layout();
@@ -1770,12 +1778,14 @@ BaseAggProductoAdmin::BaseAggProductoAdmin( wxWindow* parent, wxWindowID id, con
 
 	// Connect Events
 	m_BotonAggAdmin->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggProductoAdmin::ClickBotonAgg ), NULL, this );
+	m_buttonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggProductoAdmin::ClickVovler ), NULL, this );
 }
 
 BaseAggProductoAdmin::~BaseAggProductoAdmin()
 {
 	// Disconnect Events
 	m_BotonAggAdmin->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggProductoAdmin::ClickBotonAgg ), NULL, this );
+	m_buttonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggProductoAdmin::ClickVovler ), NULL, this );
 
 }
 

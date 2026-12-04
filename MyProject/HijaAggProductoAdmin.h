@@ -9,6 +9,7 @@ private:
 	Sistema *m_sistema;
 	wxWindow *m_padre;
 protected:
+	void ClickVovler( wxCommandEvent& event )  override;
 	void ClickBotonAgg( wxCommandEvent& event )  override;
 	void AlCerrar(wxCloseEvent& event);
 	

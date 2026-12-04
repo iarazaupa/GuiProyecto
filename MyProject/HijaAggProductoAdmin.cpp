@@ -54,3 +54,7 @@ void HijaAggProductoAdmin::AlCerrar(wxCloseEvent& event)
 	event.Skip();
 }
 
+void HijaAggProductoAdmin::ClickVovler( wxCommandEvent& event )  {
+	Close();
+}
+

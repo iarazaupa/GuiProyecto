@@ -1,6 +1,7 @@
 #include "HijaAggClienteAdmin.h"
 #include "Sistema.h"
 #include <wx/msgdlg.h>
+#include "HijaMenuAdmin.h"
 
 HijaAggClienteAdmin::HijaAggClienteAdmin(wxWindow *parent, Sistema *sistema)
 	: BaseAggClienteAdmin(parent), m_sistema(sistema), m_padre(parent) {
@@ -46,4 +47,9 @@ void HijaAggClienteAdmin::AlCerrar(wxCloseEvent& event)
 {
 	m_padre->Enable();
 	event.Skip();
+}
+
+
+void HijaAggClienteAdmin::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
 }
