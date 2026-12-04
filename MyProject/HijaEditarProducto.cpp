@@ -163,3 +163,8 @@ void HijaEditarProducto::ClickBotonGuardar(wxCommandEvent& event)
 		wxMessageBox("No se pudo editar el producto.");
 	}
 }
+
+void HijaEditarProducto::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
+}
+

@@ -49,3 +49,8 @@ void HijaVentasAdmin::AlCerrar(wxCloseEvent& event)
 HijaVentasAdmin::~HijaVentasAdmin() {
 	
 }
+
+void HijaVentasAdmin::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
+}
+

@@ -34,3 +34,8 @@ void HijaListClienteAdmin::AlCerrar(wxCloseEvent& event)
 	m_padre->Enable();
 	event.Skip();
 }
+
+void HijaListClienteAdmin::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
+}
+

@@ -11,6 +11,7 @@ private:
 	
 	int m_idProductoSeleccionado = -1;
 protected:
+	void ClickBotonVolver( wxCommandEvent& event )  override;
 	void AlCerrar(wxCloseEvent& event);
 	void ClickBotonGuardar( wxCommandEvent& event )  override;
 	void ClickEnFila( wxGridEvent& event )  override;

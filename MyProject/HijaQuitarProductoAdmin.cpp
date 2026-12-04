@@ -68,3 +68,7 @@ void HijaQuitarProductoAdmin::AlCerrar(wxCloseEvent& event)
 	m_padre->Enable();
 	event.Skip();
 }
+
+void HijaQuitarProductoAdmin::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
+}

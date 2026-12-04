@@ -387,6 +387,15 @@ BaseAggClienteVend::BaseAggClienteVend( wxWindow* parent, wxWindowID id, const w
 
 	bSizer15->Add( bSizer21, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
 
+	wxBoxSizer* bSizer147;
+	bSizer147 = new wxBoxSizer( wxVERTICAL );
+
+	m_BotonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer147->Add( m_BotonVolver, 0, wxALL, 5 );
+
+
+	bSizer15->Add( bSizer147, 1, wxEXPAND, 5 );
+
 
 	this->SetSizer( bSizer15 );
 	this->Layout();
@@ -395,12 +404,14 @@ BaseAggClienteVend::BaseAggClienteVend( wxWindow* parent, wxWindowID id, const w
 
 	// Connect Events
 	m_BotonAgregarAggClienteVend->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggClienteVend::ClickBtnAggClienteVend ), NULL, this );
+	m_BotonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggClienteVend::ClickBotonVolver ), NULL, this );
 }
 
 BaseAggClienteVend::~BaseAggClienteVend()
 {
 	// Disconnect Events
 	m_BotonAgregarAggClienteVend->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggClienteVend::ClickBtnAggClienteVend ), NULL, this );
+	m_BotonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseAggClienteVend::ClickBotonVolver ), NULL, this );
 
 }
 
@@ -527,6 +538,15 @@ BaseMenuVentaVend::BaseMenuVentaVend( wxWindow* parent, wxWindowID id, const wxS
 
 	bSizer26->Add( bSizer31, 1, wxALIGN_CENTER_HORIZONTAL, 5 );
 
+	wxBoxSizer* bSizer147;
+	bSizer147 = new wxBoxSizer( wxVERTICAL );
+
+	m_BotonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer147->Add( m_BotonVolver, 0, wxALL, 5 );
+
+
+	bSizer26->Add( bSizer147, 0, 0, 5 );
+
 
 	this->SetSizer( bSizer26 );
 	this->Layout();
@@ -538,6 +558,7 @@ BaseMenuVentaVend::BaseMenuVentaVend( wxWindow* parent, wxWindowID id, const wxS
 	m_BotonQuitProductoMenuVentaVend->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMenuVentaVend::ClickBotonQuitProductoMenuVentaVendOnButtonClick ), NULL, this );
 	m_BotonTicketMenuVentaVend->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMenuVentaVend::ClickBotonTicket ), NULL, this );
 	m_BotonConfVentaMenuVentaVend->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMenuVentaVend::ClickBotonConfirmarVenta ), NULL, this );
+	m_BotonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMenuVentaVend::ClickBotonVolver ), NULL, this );
 }
 
 BaseMenuVentaVend::~BaseMenuVentaVend()
@@ -547,6 +568,7 @@ BaseMenuVentaVend::~BaseMenuVentaVend()
 	m_BotonQuitProductoMenuVentaVend->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMenuVentaVend::ClickBotonQuitProductoMenuVentaVendOnButtonClick ), NULL, this );
 	m_BotonTicketMenuVentaVend->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMenuVentaVend::ClickBotonTicket ), NULL, this );
 	m_BotonConfVentaMenuVentaVend->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMenuVentaVend::ClickBotonConfirmarVenta ), NULL, this );
+	m_BotonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMenuVentaVend::ClickBotonVolver ), NULL, this );
 
 }
 
@@ -782,6 +804,9 @@ BaseMVQuitarProd::BaseMVQuitarProd( wxWindow* parent, wxWindowID id, const wxStr
 	m_BotonEliminarQuitProdVend = new wxButton( this, wxID_ANY, wxT("Eliminar"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer43->Add( m_BotonEliminarQuitProdVend, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
 
+	m_BotonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer43->Add( m_BotonVolver, 0, wxALL, 5 );
+
 
 	bSizer39->Add( bSizer43, 1, wxEXPAND, 5 );
 
@@ -794,6 +819,7 @@ BaseMVQuitarProd::BaseMVQuitarProd( wxWindow* parent, wxWindowID id, const wxStr
 	// Connect Events
 	m_TablaQuitarProdVend->Connect( wxEVT_GRID_CELL_LEFT_CLICK, wxGridEventHandler( BaseMVQuitarProd::ClickEnCelda ), NULL, this );
 	m_BotonEliminarQuitProdVend->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMVQuitarProd::ClickBotonEliminar ), NULL, this );
+	m_BotonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMVQuitarProd::ClickBotonVolver ), NULL, this );
 }
 
 BaseMVQuitarProd::~BaseMVQuitarProd()
@@ -801,6 +827,7 @@ BaseMVQuitarProd::~BaseMVQuitarProd()
 	// Disconnect Events
 	m_TablaQuitarProdVend->Disconnect( wxEVT_GRID_CELL_LEFT_CLICK, wxGridEventHandler( BaseMVQuitarProd::ClickEnCelda ), NULL, this );
 	m_BotonEliminarQuitProdVend->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMVQuitarProd::ClickBotonEliminar ), NULL, this );
+	m_BotonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMVQuitarProd::ClickBotonVolver ), NULL, this );
 
 }
 
@@ -1288,6 +1315,15 @@ BaseModificarCliente::BaseModificarCliente( wxWindow* parent, wxWindowID id, con
 	m_BotonGuardarModificacion = new wxButton( this, wxID_ANY, wxT("Guardar"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer101->Add( m_BotonGuardarModificacion, 0, wxALL|wxALIGN_CENTER_HORIZONTAL, 5 );
 
+	wxBoxSizer* bSizer148;
+	bSizer148 = new wxBoxSizer( wxVERTICAL );
+
+	m_BotonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer148->Add( m_BotonVolver, 0, wxALL, 5 );
+
+
+	bSizer101->Add( bSizer148, 0, 0, 5 );
+
 
 	bSizer100->Add( bSizer101, 1, wxEXPAND, 5 );
 
@@ -1299,12 +1335,14 @@ BaseModificarCliente::BaseModificarCliente( wxWindow* parent, wxWindowID id, con
 
 	// Connect Events
 	m_BotonGuardarModificacion->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseModificarCliente::ClickBotonModificarCliente ), NULL, this );
+	m_BotonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseModificarCliente::ClickBotonVolver ), NULL, this );
 }
 
 BaseModificarCliente::~BaseModificarCliente()
 {
 	// Disconnect Events
 	m_BotonGuardarModificacion->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseModificarCliente::ClickBotonModificarCliente ), NULL, this );
+	m_BotonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseModificarCliente::ClickBotonVolver ), NULL, this );
 
 }
 
@@ -1847,6 +1885,9 @@ BaseQuitarProductoAdmin::BaseQuitarProductoAdmin( wxWindow* parent, wxWindowID i
 	m_BotonEliminarAdmin = new wxButton( this, wxID_ANY, wxT("Eliminar"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer125->Add( m_BotonEliminarAdmin, 0, wxALL|wxALIGN_CENTER_HORIZONTAL, 5 );
 
+	m_BotonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer125->Add( m_BotonVolver, 0, wxALL, 5 );
+
 
 	bSizer122->Add( bSizer125, 1, wxEXPAND, 5 );
 
@@ -1859,6 +1900,7 @@ BaseQuitarProductoAdmin::BaseQuitarProductoAdmin( wxWindow* parent, wxWindowID i
 	// Connect Events
 	m_GridQuitarProducAdmin->Connect( wxEVT_GRID_CELL_LEFT_CLICK, wxGridEventHandler( BaseQuitarProductoAdmin::ClickEnCelda ), NULL, this );
 	m_BotonEliminarAdmin->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseQuitarProductoAdmin::ClickBotonEliminar ), NULL, this );
+	m_BotonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseQuitarProductoAdmin::ClickBotonVolver ), NULL, this );
 }
 
 BaseQuitarProductoAdmin::~BaseQuitarProductoAdmin()
@@ -1866,6 +1908,7 @@ BaseQuitarProductoAdmin::~BaseQuitarProductoAdmin()
 	// Disconnect Events
 	m_GridQuitarProducAdmin->Disconnect( wxEVT_GRID_CELL_LEFT_CLICK, wxGridEventHandler( BaseQuitarProductoAdmin::ClickEnCelda ), NULL, this );
 	m_BotonEliminarAdmin->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseQuitarProductoAdmin::ClickBotonEliminar ), NULL, this );
+	m_BotonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseQuitarProductoAdmin::ClickBotonVolver ), NULL, this );
 
 }
 
@@ -1924,15 +1967,30 @@ BaseListProdAdmin::BaseListProdAdmin( wxWindow* parent, wxWindowID id, const wxS
 
 	bSizer126->Add( bSizer128, 1, wxEXPAND, 5 );
 
+	wxBoxSizer* bSizer149;
+	bSizer149 = new wxBoxSizer( wxVERTICAL );
+
+	m_BotonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer149->Add( m_BotonVolver, 0, wxALL, 5 );
+
+
+	bSizer126->Add( bSizer149, 1, wxEXPAND, 5 );
+
 
 	this->SetSizer( bSizer126 );
 	this->Layout();
 
 	this->Centre( wxBOTH );
+
+	// Connect Events
+	m_BotonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseListProdAdmin::ClickBotonVolver ), NULL, this );
 }
 
 BaseListProdAdmin::~BaseListProdAdmin()
 {
+	// Disconnect Events
+	m_BotonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseListProdAdmin::ClickBotonVolver ), NULL, this );
+
 }
 
 BaseVentasAdmin::BaseVentasAdmin( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxFrame( parent, id, title, pos, size, style )
@@ -1990,15 +2048,30 @@ BaseVentasAdmin::BaseVentasAdmin( wxWindow* parent, wxWindowID id, const wxStrin
 
 	bSizer129->Add( bSizer131, 1, wxEXPAND, 5 );
 
+	wxBoxSizer* bSizer150;
+	bSizer150 = new wxBoxSizer( wxVERTICAL );
+
+	m_BotonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer150->Add( m_BotonVolver, 0, wxALL, 5 );
+
+
+	bSizer129->Add( bSizer150, 0, 0, 5 );
+
 
 	this->SetSizer( bSizer129 );
 	this->Layout();
 
 	this->Centre( wxBOTH );
+
+	// Connect Events
+	m_BotonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseVentasAdmin::ClickBotonVolver ), NULL, this );
 }
 
 BaseVentasAdmin::~BaseVentasAdmin()
 {
+	// Disconnect Events
+	m_BotonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseVentasAdmin::ClickBotonVolver ), NULL, this );
+
 }
 
 BaseListClienteAdmin::BaseListClienteAdmin( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxFrame( parent, id, title, pos, size, style )
@@ -2055,65 +2128,30 @@ BaseListClienteAdmin::BaseListClienteAdmin( wxWindow* parent, wxWindowID id, con
 
 	bSizer132->Add( bSizer134, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
 
+	wxBoxSizer* bSizer151;
+	bSizer151 = new wxBoxSizer( wxVERTICAL );
+
+	m_BotonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer151->Add( m_BotonVolver, 0, wxALL, 5 );
+
+
+	bSizer132->Add( bSizer151, 0, 0, 5 );
+
 
 	this->SetSizer( bSizer132 );
 	this->Layout();
 
 	this->Centre( wxBOTH );
+
+	// Connect Events
+	m_BotonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseListClienteAdmin::ClickBotonVolver ), NULL, this );
 }
 
 BaseListClienteAdmin::~BaseListClienteAdmin()
 {
-}
+	// Disconnect Events
+	m_BotonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseListClienteAdmin::ClickBotonVolver ), NULL, this );
 
-BaseEliminarCategoriaAdmin::BaseEliminarCategoriaAdmin( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxFrame( parent, id, title, pos, size, style )
-{
-	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
-	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOW ) );
-
-	wxBoxSizer* bSizer135;
-	bSizer135 = new wxBoxSizer( wxVERTICAL );
-
-	wxBoxSizer* bSizer136;
-	bSizer136 = new wxBoxSizer( wxVERTICAL );
-
-	m_staticText92 = new wxStaticText( this, wxID_ANY, wxT("Eliminar Categoria"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_staticText92->Wrap( -1 );
-	m_staticText92->SetFont( wxFont( 16, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD, false, wxT("Arial") ) );
-
-	bSizer136->Add( m_staticText92, 0, wxALL, 5 );
-
-
-	bSizer135->Add( bSizer136, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
-
-	wxBoxSizer* bSizer137;
-	bSizer137 = new wxBoxSizer( wxVERTICAL );
-
-	m_comboBox3 = new wxComboBox( this, wxID_ANY, wxT("Categorias..."), wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
-	m_comboBox3->Append( wxT("mates algarrobo") );
-	bSizer137->Add( m_comboBox3, 0, wxALL, 5 );
-
-
-	bSizer135->Add( bSizer137, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
-
-	wxBoxSizer* bSizer138;
-	bSizer138 = new wxBoxSizer( wxVERTICAL );
-
-	m_button31 = new wxButton( this, wxID_ANY, wxT("Eliminar"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer138->Add( m_button31, 0, wxALL, 5 );
-
-
-	bSizer135->Add( bSizer138, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
-
-
-	this->SetSizer( bSizer135 );
-	this->Layout();
-
-	this->Centre( wxBOTH );
-}
-
-BaseEliminarCategoriaAdmin::~BaseEliminarCategoriaAdmin()
-{
 }
 
 BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxFrame( parent, id, title, pos, size, style )
@@ -2239,6 +2277,15 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 
 	bSizer134->Add( bSizer147, 1, wxEXPAND, 5 );
 
+	wxBoxSizer* bSizer153;
+	bSizer153 = new wxBoxSizer( wxVERTICAL );
+
+	m_BotonVolver = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer153->Add( m_BotonVolver, 0, wxALL, 5 );
+
+
+	bSizer134->Add( bSizer153, 0, 0, 5 );
+
 
 	this->SetSizer( bSizer134 );
 	this->Layout();
@@ -2248,6 +2295,7 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 	// Connect Events
 	m_TablaAggProductoAdmin->Connect( wxEVT_GRID_SELECT_CELL, wxGridEventHandler( BaseEditarProducto::ClickEnFila ), NULL, this );
 	m_BotonGuardarAdmin->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseEditarProducto::ClickBotonGuardar ), NULL, this );
+	m_BotonVolver->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseEditarProducto::ClickBotonVolver ), NULL, this );
 }
 
 BaseEditarProducto::~BaseEditarProducto()
@@ -2255,5 +2303,6 @@ BaseEditarProducto::~BaseEditarProducto()
 	// Disconnect Events
 	m_TablaAggProductoAdmin->Disconnect( wxEVT_GRID_SELECT_CELL, wxGridEventHandler( BaseEditarProducto::ClickEnFila ), NULL, this );
 	m_BotonGuardarAdmin->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseEditarProducto::ClickBotonGuardar ), NULL, this );
+	m_BotonVolver->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseEditarProducto::ClickBotonVolver ), NULL, this );
 
 }

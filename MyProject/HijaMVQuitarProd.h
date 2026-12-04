@@ -13,7 +13,7 @@ private:
 protected:
 	void ClickBotonEliminar( wxCommandEvent& event )  override;
 	void ClickEnCelda( wxGridEvent& event )  override;
-	
+	void ClickBotonVolver(wxCommandEvent& event);
 public:
 	HijaMVQuitarProd(wxWindow *parent, Sistema *sistema, Venta *venta);
 	void CargarGrilla();

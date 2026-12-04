@@ -11,6 +11,7 @@ private:
 	Sistema *m_sistema;
 	HijaMenuPrincipalVend *m_menuVend;
 protected:
+	void ClickBotonVolver( wxCommandEvent& event )  override;
 	void ClickBotonModificarCliente( wxCommandEvent& event )  override;
 	
 public:

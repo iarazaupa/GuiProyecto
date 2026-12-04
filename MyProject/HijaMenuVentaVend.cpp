@@ -59,3 +59,8 @@ void HijaMenuVentaVend::ClickBotonConfirmarVenta( wxCommandEvent& event ) {
 	
 	Close();
 }
+
+void HijaMenuVentaVend::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
+}
+

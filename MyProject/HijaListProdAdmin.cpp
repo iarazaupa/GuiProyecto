@@ -30,3 +30,7 @@ HijaListProdAdmin::~HijaListProdAdmin() {
 	
 }
 
+void HijaListProdAdmin::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
+}
+

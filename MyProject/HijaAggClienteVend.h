@@ -8,6 +8,7 @@ class HijaAggClienteVend : public BaseAggClienteVend {
 private:
 	Sistema *m_sistema;
 protected:
+	void ClickBotonVolver( wxCommandEvent& event )  override;
 	void ClickBtnAggClienteVend( wxCommandEvent& event )  override;
 	
 public:

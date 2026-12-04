@@ -71,3 +71,8 @@ void HijaMVQuitarProd::ClickBotonEliminar( wxCommandEvent& event )  {
 		wxMessageBox(wxString::FromUTF8("No se pudo quitar: verifique que el producto esté en la venta y que la cantidad no supere la actual."));
 	}
 }
+
+void HijaMVQuitarProd::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
+}
+

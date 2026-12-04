@@ -132,9 +132,11 @@ class BaseAggClienteVend : public wxFrame
 		wxStaticText* m_staticText8;
 		wxTextCtrl* m_textTelAggClienteVend;
 		wxButton* m_BotonAgregarAggClienteVend;
+		wxButton* m_BotonVolver;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void ClickBtnAggClienteVend( wxCommandEvent& event ) { event.Skip(); }
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -185,12 +187,14 @@ class BaseMenuVentaVend : public wxFrame
 		wxButton* m_BotonQuitProductoMenuVentaVend;
 		wxButton* m_BotonTicketMenuVentaVend;
 		wxButton* m_BotonConfVentaMenuVentaVend;
+		wxButton* m_BotonVolver;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void ClickBotonAggProducto( wxCommandEvent& event ) { event.Skip(); }
 		virtual void ClickBotonQuitProductoMenuVentaVendOnButtonClick( wxCommandEvent& event ) { event.Skip(); }
 		virtual void ClickBotonTicket( wxCommandEvent& event ) { event.Skip(); }
 		virtual void ClickBotonConfirmarVenta( wxCommandEvent& event ) { event.Skip(); }
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -248,15 +252,17 @@ class BaseMVQuitarProd : public wxFrame
 		wxTextCtrl* m_textCantQuitarProdVend;
 		wxGrid* m_TablaQuitarProdVend;
 		wxButton* m_BotonEliminarQuitProdVend;
+		wxButton* m_BotonVolver;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void ClickEnCelda( wxGridEvent& event ) { event.Skip(); }
 		virtual void ClickBotonEliminar( wxCommandEvent& event ) { event.Skip(); }
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
 
-		BaseMVQuitarProd( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Menu Venta - Quitar Producto"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseMVQuitarProd( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Menu Venta - Quitar Producto"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,316 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseMVQuitarProd();
 
@@ -375,9 +381,11 @@ class BaseModificarCliente : public wxFrame
 		wxStaticText* m_staticText1262;
 		wxTextCtrl* m_TextModifTelefonoCliente;
 		wxButton* m_BotonGuardarModificacion;
+		wxButton* m_BotonVolver;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void ClickBotonModificarCliente( wxCommandEvent& event ) { event.Skip(); }
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -531,10 +539,12 @@ class BaseQuitarProductoAdmin : public wxFrame
 		wxStaticText* m_staticText88;
 		wxGrid* m_GridQuitarProducAdmin;
 		wxButton* m_BotonEliminarAdmin;
+		wxButton* m_BotonVolver;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void ClickEnCelda( wxGridEvent& event ) { event.Skip(); }
 		virtual void ClickBotonEliminar( wxCommandEvent& event ) { event.Skip(); }
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -555,6 +565,11 @@ class BaseListProdAdmin : public wxFrame
 	protected:
 		wxStaticText* m_staticText89;
 		wxGrid* m_GridListProdAdmin;
+		wxButton* m_BotonVolver;
+
+		// Virtual event handlers, override them in your derived class
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
+
 
 	public:
 
@@ -574,6 +589,11 @@ class BaseVentasAdmin : public wxFrame
 	protected:
 		wxStaticText* m_staticText90;
 		wxGrid* m_GridVentasAdmin;
+		wxButton* m_BotonVolver;
+
+		// Virtual event handlers, override them in your derived class
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
+
 
 	public:
 
@@ -593,32 +613,17 @@ class BaseListClienteAdmin : public wxFrame
 	protected:
 		wxStaticText* m_staticText91;
 		wxGrid* m_GridListClienteAdmin;
+		wxButton* m_BotonVolver;
+
+		// Virtual event handlers, override them in your derived class
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
+
 
 	public:
 
 		BaseListClienteAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseListClienteAdmin();
-
-};
-
-///////////////////////////////////////////////////////////////////////////////
-/// Class BaseEliminarCategoriaAdmin
-///////////////////////////////////////////////////////////////////////////////
-class BaseEliminarCategoriaAdmin : public wxFrame
-{
-	private:
-
-	protected:
-		wxStaticText* m_staticText92;
-		wxComboBox* m_comboBox3;
-		wxButton* m_button31;
-
-	public:
-
-		BaseEliminarCategoriaAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
-
-		~BaseEliminarCategoriaAdmin();
 
 };
 
@@ -641,10 +646,12 @@ class BaseEditarProducto : public wxFrame
 		wxStaticText* m_staticText99;
 		wxTextCtrl* m_TextStockAdmin;
 		wxButton* m_BotonGuardarAdmin;
+		wxButton* m_BotonVolver;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void ClickEnFila( wxGridEvent& event ) { event.Skip(); }
 		virtual void ClickBotonGuardar( wxCommandEvent& event ) { event.Skip(); }
+		virtual void ClickBotonVolver( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:

@@ -40,3 +40,7 @@ void HijaModificarCliente::ClickBotonModificarCliente( wxCommandEvent& event )  
 	Close();
 }
 
+void HijaModificarCliente::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
+}
+

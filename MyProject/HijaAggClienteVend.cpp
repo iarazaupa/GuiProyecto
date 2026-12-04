@@ -40,3 +40,7 @@ void HijaAggClienteVend::ClickBtnAggClienteVend(wxCommandEvent& event)
 	m_textTelAggClienteVend->Clear();
 }
 
+void HijaAggClienteVend::ClickBotonVolver( wxCommandEvent& event )  {
+	Close();
+}
+

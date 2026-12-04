@@ -14,6 +14,7 @@ protected:
 	void ClickEnCelda(wxGridEvent& event) override;
 	void ClickBotonEliminar(wxCommandEvent& event) override;
 	void AlCerrar(wxCloseEvent& event);
+	void ClickBotonVolver(wxCommandEvent& event);
 public:
 	HijaQuitarProductoAdmin(wxWindow *parent,Sistema *sistema);
 	~HijaQuitarProductoAdmin();
