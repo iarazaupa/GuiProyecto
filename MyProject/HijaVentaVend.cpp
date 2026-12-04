@@ -12,6 +12,7 @@ HijaVentaVend::~HijaVentaVend() {
 	
 }
 
+
 void HijaVentaVend::ClickBotonBuscar(wxCommandEvent& event)
 {
 	int idCliente = wxAtoi(m_TextoVentaVend->GetValue());
@@ -22,18 +23,26 @@ void HijaVentaVend::ClickBotonBuscar(wxCommandEvent& event)
 		return;
 	}
 	
-	// Si querés guardarlo para usarlo después
 	m_idCliente = idCliente;
 	
-	// Acá hacés la búsqueda
 	if (m_sistema->verificarDniVenta(idCliente))
 	{
 		HijaMenuVentaVend* ventana = new HijaMenuVentaVend(m_sistema, m_idCliente);
+		
+		// Cuando se cierre el menú de venta, cerrar esta ventana también
+		ventana->Bind(wxEVT_CLOSE_WINDOW, [this](wxCloseEvent& e) {
+			this->Close();
+			e.Skip();
+		});
+		
 		ventana->Show();
-		Close();
+		
+		// Ocultar esta ventana sin cerrarla
+		this->Hide();
 	}
 	else
 	{
 		wxMessageBox("No existe un cliente con ese ID.");
 	}
 }
+
