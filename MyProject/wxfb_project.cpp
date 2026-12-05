@@ -2026,6 +2026,11 @@ BaseVentasAdmin::BaseVentasAdmin( wxWindow* parent, wxWindowID id, const wxStrin
 	m_GridVentasAdmin->SetMargins( 0, 0 );
 
 	// Columns
+	m_GridVentasAdmin->SetColSize( 0, 80 );
+	m_GridVentasAdmin->SetColSize( 1, 80 );
+	m_GridVentasAdmin->SetColSize( 2, 80 );
+	m_GridVentasAdmin->SetColSize( 3, 80 );
+	m_GridVentasAdmin->SetColSize( 4, 80 );
 	m_GridVentasAdmin->EnableDragColMove( false );
 	m_GridVentasAdmin->EnableDragColSize( true );
 	m_GridVentasAdmin->SetColLabelValue( 0, wxT("ID") );
@@ -2043,7 +2048,7 @@ BaseVentasAdmin::BaseVentasAdmin( wxWindow* parent, wxWindowID id, const wxStrin
 
 	// Cell Defaults
 	m_GridVentasAdmin->SetDefaultCellAlignment( wxALIGN_LEFT, wxALIGN_TOP );
-	bSizer131->Add( m_GridVentasAdmin, 0, wxALL, 5 );
+	bSizer131->Add( m_GridVentasAdmin, 0, wxALL|wxALIGN_CENTER_HORIZONTAL, 5 );
 
 
 	bSizer129->Add( bSizer131, 1, wxEXPAND, 5 );
@@ -2123,10 +2128,10 @@ BaseListClienteAdmin::BaseListClienteAdmin( wxWindow* parent, wxWindowID id, con
 
 	// Cell Defaults
 	m_GridListClienteAdmin->SetDefaultCellAlignment( wxALIGN_LEFT, wxALIGN_TOP );
-	bSizer134->Add( m_GridListClienteAdmin, 0, wxALL, 5 );
+	bSizer134->Add( m_GridListClienteAdmin, 1, wxALL, 5 );
 
 
-	bSizer132->Add( bSizer134, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
+	bSizer132->Add( bSizer134, 1, wxALIGN_CENTER_HORIZONTAL, 5 );
 
 	wxBoxSizer* bSizer151;
 	bSizer151 = new wxBoxSizer( wxVERTICAL );
@@ -2207,7 +2212,7 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 	bSizer136->Add( m_TablaAggProductoAdmin, 0, wxALL|wxEXPAND, 5 );
 
 
-	bSizer134->Add( bSizer136, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
+	bSizer134->Add( bSizer136, 1, wxALIGN_CENTER_HORIZONTAL, 5 );
 
 	wxBoxSizer* bSizer140;
 	bSizer140 = new wxBoxSizer( wxHORIZONTAL );
@@ -2223,7 +2228,7 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 	bSizer141->Add( m_TextNomAdmin, 0, wxALL, 5 );
 
 
-	bSizer140->Add( bSizer141, 0, wxEXPAND, 5 );
+	bSizer140->Add( bSizer141, 0, 0, 5 );
 
 	wxBoxSizer* bSizer144;
 	bSizer144 = new wxBoxSizer( wxVERTICAL );
@@ -2237,7 +2242,7 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 	bSizer144->Add( m_BoxCategoriaAdmin, 0, wxALL, 5 );
 
 
-	bSizer140->Add( bSizer144, 0, wxEXPAND, 5 );
+	bSizer140->Add( bSizer144, 0, 0, 5 );
 
 	wxBoxSizer* bSizer145;
 	bSizer145 = new wxBoxSizer( wxVERTICAL );
@@ -2250,7 +2255,7 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 	bSizer145->Add( m_TextPrecioAdmin, 0, wxALL, 5 );
 
 
-	bSizer140->Add( bSizer145, 0, wxEXPAND, 5 );
+	bSizer140->Add( bSizer145, 0, 0, 5 );
 
 	wxBoxSizer* bSizer146;
 	bSizer146 = new wxBoxSizer( wxVERTICAL );
@@ -2263,7 +2268,7 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 	bSizer146->Add( m_TextStockAdmin, 0, wxALL, 5 );
 
 
-	bSizer140->Add( bSizer146, 0, wxEXPAND, 5 );
+	bSizer140->Add( bSizer146, 0, 0, 5 );
 
 
 	bSizer134->Add( bSizer140, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
@@ -2275,7 +2280,7 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 	bSizer147->Add( m_BotonGuardarAdmin, 0, wxALL|wxALIGN_CENTER_HORIZONTAL, 5 );
 
 
-	bSizer134->Add( bSizer147, 1, wxEXPAND, 5 );
+	bSizer134->Add( bSizer147, 0, wxEXPAND, 1 );
 
 	wxBoxSizer* bSizer153;
 	bSizer153 = new wxBoxSizer( wxVERTICAL );

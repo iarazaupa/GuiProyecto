@@ -12384,7 +12384,7 @@
       <property name="minimum_size"></property>
       <property name="name">BaseVentasAdmin</property>
       <property name="pos"></property>
-      <property name="size">519,300</property>
+      <property name="size">529,298</property>
       <property name="style">wxDEFAULT_FRAME_STYLE</property>
       <property name="subclass">; ; forward_declare</property>
       <property name="title"></property>
@@ -12483,7 +12483,7 @@
             <property name="permission">none</property>
             <object class="sizeritem" expanded="false">
               <property name="border">5</property>
-              <property name="flag">wxALL</property>
+              <property name="flag">wxALL|wxALIGN_CENTER_HORIZONTAL</property>
               <property name="proportion">0</property>
               <object class="wxGrid" expanded="false">
                 <property name="BottomDockable">1</property>
@@ -12512,7 +12512,7 @@
                 <property name="col_label_values">&quot;ID&quot; &quot;PRODUCTO&quot; &quot;CANTIDAD&quot; &quot;TOTAL&quot; &quot;FECHA&quot;</property>
                 <property name="col_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="cols">5</property>
-                <property name="column_sizes"></property>
+                <property name="column_sizes">80,80,80,80,80</property>
                 <property name="context_help"></property>
                 <property name="context_menu">1</property>
                 <property name="default_pane">0</property>
@@ -12767,11 +12767,11 @@
             </object>
           </object>
         </object>
-        <object class="sizeritem" expanded="false">
+        <object class="sizeritem" expanded="true">
           <property name="border">5</property>
           <property name="flag">wxALIGN_CENTER_HORIZONTAL</property>
-          <property name="proportion">0</property>
-          <object class="wxBoxSizer" expanded="false">
+          <property name="proportion">1</property>
+          <object class="wxBoxSizer" expanded="true">
             <property name="minimum_size"></property>
             <property name="name">bSizer134</property>
             <property name="orient">wxVERTICAL</property>
@@ -12779,7 +12779,7 @@
             <object class="sizeritem" expanded="false">
               <property name="border">5</property>
               <property name="flag">wxALL</property>
-              <property name="proportion">0</property>
+              <property name="proportion">1</property>
               <object class="wxGrid" expanded="false">
                 <property name="BottomDockable">1</property>
                 <property name="LeftDockable">1</property>
@@ -12867,20 +12867,20 @@
             </object>
           </object>
         </object>
-        <object class="sizeritem" expanded="true">
+        <object class="sizeritem" expanded="false">
           <property name="border">5</property>
           <property name="flag"></property>
           <property name="proportion">0</property>
-          <object class="wxBoxSizer" expanded="true">
+          <object class="wxBoxSizer" expanded="false">
             <property name="minimum_size"></property>
             <property name="name">bSizer151</property>
             <property name="orient">wxVERTICAL</property>
             <property name="permission">none</property>
-            <object class="sizeritem" expanded="true">
+            <object class="sizeritem" expanded="false">
               <property name="border">5</property>
               <property name="flag">wxALL</property>
               <property name="proportion">0</property>
-              <object class="wxButton" expanded="true">
+              <object class="wxButton" expanded="false">
                 <property name="BottomDockable">1</property>
                 <property name="LeftDockable">1</property>
                 <property name="RightDockable">1</property>
@@ -13065,7 +13065,7 @@
         <object class="sizeritem" expanded="false">
           <property name="border">5</property>
           <property name="flag">wxALIGN_CENTER_HORIZONTAL</property>
-          <property name="proportion">0</property>
+          <property name="proportion">1</property>
           <object class="wxBoxSizer" expanded="false">
             <property name="minimum_size"></property>
             <property name="name">bSizer136</property>
@@ -13174,7 +13174,7 @@
             <property name="permission">none</property>
             <object class="sizeritem" expanded="false">
               <property name="border">5</property>
-              <property name="flag">wxEXPAND</property>
+              <property name="flag"></property>
               <property name="proportion">0</property>
               <object class="wxBoxSizer" expanded="false">
                 <property name="minimum_size"></property>
@@ -13312,7 +13312,7 @@
             </object>
             <object class="sizeritem" expanded="false">
               <property name="border">5</property>
-              <property name="flag">wxEXPAND</property>
+              <property name="flag"></property>
               <property name="proportion">0</property>
               <object class="wxBoxSizer" expanded="false">
                 <property name="minimum_size"></property>
@@ -13451,7 +13451,7 @@
             </object>
             <object class="sizeritem" expanded="false">
               <property name="border">5</property>
-              <property name="flag">wxEXPAND</property>
+              <property name="flag"></property>
               <property name="proportion">0</property>
               <object class="wxBoxSizer" expanded="false">
                 <property name="minimum_size"></property>
@@ -13589,7 +13589,7 @@
             </object>
             <object class="sizeritem" expanded="false">
               <property name="border">5</property>
-              <property name="flag">wxEXPAND</property>
+              <property name="flag"></property>
               <property name="proportion">0</property>
               <object class="wxBoxSizer" expanded="false">
                 <property name="minimum_size"></property>
@@ -13728,9 +13728,9 @@
           </object>
         </object>
         <object class="sizeritem" expanded="false">
-          <property name="border">5</property>
+          <property name="border">1</property>
           <property name="flag">wxEXPAND</property>
-          <property name="proportion">1</property>
+          <property name="proportion">0</property>
           <object class="wxBoxSizer" expanded="false">
             <property name="minimum_size"></property>
             <property name="name">bSizer147</property>
