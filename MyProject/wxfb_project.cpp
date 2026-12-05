@@ -146,7 +146,7 @@ BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, c
 	wxBoxSizer* bSizer10;
 	bSizer10 = new wxBoxSizer( wxVERTICAL );
 
-	m_TablaClientesVend = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_TablaClientesVend = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_TablaClientesVend->CreateGrid( 0, 3 );
@@ -168,6 +168,7 @@ BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, c
 
 	// Rows
 	m_TablaClientesVend->EnableDragRowSize( true );
+	m_TablaClientesVend->SetRowLabelSize( 0 );
 	m_TablaClientesVend->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
@@ -176,7 +177,7 @@ BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, c
 	m_TablaClientesVend->SetDefaultCellAlignment( wxALIGN_LEFT, wxALIGN_TOP );
 	m_TablaClientesVend->SetMaxSize( wxSize( 1000,200 ) );
 
-	bSizer10->Add( m_TablaClientesVend, 1, wxALL, 1 );
+	bSizer10->Add( m_TablaClientesVend, 0, wxALL|wxALIGN_CENTER_HORIZONTAL, 1 );
 
 
 	bSizer4->Add( bSizer10, 1, wxALIGN_CENTER_HORIZONTAL, 5 );
@@ -242,7 +243,7 @@ BaseStockVend::BaseStockVend( wxWindow* parent, wxWindowID id, const wxString& t
 	wxBoxSizer* bSizer13;
 	bSizer13 = new wxBoxSizer( wxVERTICAL );
 
-	m_TablaStockVend = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_TablaStockVend = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_TablaStockVend->CreateGrid( 0, 5 );
@@ -263,6 +264,7 @@ BaseStockVend::BaseStockVend( wxWindow* parent, wxWindowID id, const wxString& t
 
 	// Rows
 	m_TablaStockVend->EnableDragRowSize( true );
+	m_TablaStockVend->SetRowLabelSize( 0 );
 	m_TablaStockVend->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
@@ -655,7 +657,7 @@ BaseMVAggProductoVend::BaseMVAggProductoVend( wxWindow* parent, wxWindowID id, c
 	wxBoxSizer* bSizer42;
 	bSizer42 = new wxBoxSizer( wxHORIZONTAL );
 
-	m_TablaAggProductoVend = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_TablaAggProductoVend = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_TablaAggProductoVend->CreateGrid( 0, 5 );
@@ -677,6 +679,7 @@ BaseMVAggProductoVend::BaseMVAggProductoVend( wxWindow* parent, wxWindowID id, c
 
 	// Rows
 	m_TablaAggProductoVend->EnableDragRowSize( true );
+	m_TablaAggProductoVend->SetRowLabelSize( 0 );
 	m_TablaAggProductoVend->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
@@ -767,7 +770,7 @@ BaseMVQuitarProd::BaseMVQuitarProd( wxWindow* parent, wxWindowID id, const wxStr
 	wxBoxSizer* bSizer44;
 	bSizer44 = new wxBoxSizer( wxVERTICAL );
 
-	m_TablaQuitarProdVend = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_TablaQuitarProdVend = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_TablaQuitarProdVend->CreateGrid( 5, 4 );
@@ -787,6 +790,7 @@ BaseMVQuitarProd::BaseMVQuitarProd( wxWindow* parent, wxWindowID id, const wxStr
 
 	// Rows
 	m_TablaQuitarProdVend->EnableDragRowSize( true );
+	m_TablaQuitarProdVend->SetRowLabelSize( 0 );
 	m_TablaQuitarProdVend->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
@@ -1433,7 +1437,7 @@ BaseMenuAdmin::BaseMenuAdmin( wxWindow* parent, wxWindowID id, const wxString& t
 
 	bSizer98->Add( m_staticText76, 0, wxALL|wxALIGN_CENTER_HORIZONTAL, 0 );
 
-	m_gridVentasDelMes = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_gridVentasDelMes = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_gridVentasDelMes->CreateGrid( 0, 3 );
@@ -1455,6 +1459,7 @@ BaseMenuAdmin::BaseMenuAdmin( wxWindow* parent, wxWindowID id, const wxString& t
 
 	// Rows
 	m_gridVentasDelMes->EnableDragRowSize( true );
+	m_gridVentasDelMes->SetRowLabelSize( 0 );
 	m_gridVentasDelMes->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
@@ -1475,7 +1480,7 @@ BaseMenuAdmin::BaseMenuAdmin( wxWindow* parent, wxWindowID id, const wxString& t
 
 	bSizer99->Add( m_staticText77, 0, wxALL|wxALIGN_CENTER_HORIZONTAL, 0 );
 
-	m_gridProductoStockBajo = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_gridProductoStockBajo = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_gridProductoStockBajo->CreateGrid( 0, 4 );
@@ -1499,6 +1504,7 @@ BaseMenuAdmin::BaseMenuAdmin( wxWindow* parent, wxWindowID id, const wxString& t
 
 	// Rows
 	m_gridProductoStockBajo->EnableDragRowSize( true );
+	m_gridProductoStockBajo->SetRowLabelSize( 0 );
 	m_gridProductoStockBajo->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
@@ -1850,7 +1856,7 @@ BaseQuitarProductoAdmin::BaseQuitarProductoAdmin( wxWindow* parent, wxWindowID i
 	wxBoxSizer* bSizer124;
 	bSizer124 = new wxBoxSizer( wxVERTICAL );
 
-	m_GridQuitarProducAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_GridQuitarProducAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_GridQuitarProducAdmin->CreateGrid( 5, 2 );
@@ -1868,6 +1874,7 @@ BaseQuitarProductoAdmin::BaseQuitarProductoAdmin( wxWindow* parent, wxWindowID i
 
 	// Rows
 	m_GridQuitarProducAdmin->EnableDragRowSize( true );
+	m_GridQuitarProducAdmin->SetRowLabelSize( 0 );
 	m_GridQuitarProducAdmin->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
@@ -1935,7 +1942,7 @@ BaseListProdAdmin::BaseListProdAdmin( wxWindow* parent, wxWindowID id, const wxS
 	wxBoxSizer* bSizer128;
 	bSizer128 = new wxBoxSizer( wxVERTICAL );
 
-	m_GridListProdAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_GridListProdAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_GridListProdAdmin->CreateGrid( 0, 5 );
@@ -1956,13 +1963,14 @@ BaseListProdAdmin::BaseListProdAdmin( wxWindow* parent, wxWindowID id, const wxS
 
 	// Rows
 	m_GridListProdAdmin->EnableDragRowSize( true );
+	m_GridListProdAdmin->SetRowLabelSize( 0 );
 	m_GridListProdAdmin->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
 
 	// Cell Defaults
 	m_GridListProdAdmin->SetDefaultCellAlignment( wxALIGN_LEFT, wxALIGN_TOP );
-	bSizer128->Add( m_GridListProdAdmin, 0, wxALL, 5 );
+	bSizer128->Add( m_GridListProdAdmin, 0, wxALL|wxALIGN_CENTER_HORIZONTAL, 5 );
 
 
 	bSizer126->Add( bSizer128, 1, wxEXPAND, 5 );
@@ -2016,7 +2024,7 @@ BaseVentasAdmin::BaseVentasAdmin( wxWindow* parent, wxWindowID id, const wxStrin
 	wxBoxSizer* bSizer131;
 	bSizer131 = new wxBoxSizer( wxVERTICAL );
 
-	m_GridVentasAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_GridVentasAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_GridVentasAdmin->CreateGrid( 5, 5 );
@@ -2042,6 +2050,7 @@ BaseVentasAdmin::BaseVentasAdmin( wxWindow* parent, wxWindowID id, const wxStrin
 
 	// Rows
 	m_GridVentasAdmin->EnableDragRowSize( true );
+	m_GridVentasAdmin->SetRowLabelSize( 0 );
 	m_GridVentasAdmin->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
@@ -2103,7 +2112,7 @@ BaseListClienteAdmin::BaseListClienteAdmin( wxWindow* parent, wxWindowID id, con
 	wxBoxSizer* bSizer134;
 	bSizer134 = new wxBoxSizer( wxVERTICAL );
 
-	m_GridListClienteAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_GridListClienteAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_GridListClienteAdmin->CreateGrid( 0, 3 );
@@ -2122,6 +2131,7 @@ BaseListClienteAdmin::BaseListClienteAdmin( wxWindow* parent, wxWindowID id, con
 
 	// Rows
 	m_GridListClienteAdmin->EnableDragRowSize( true );
+	m_GridListClienteAdmin->SetRowLabelSize( 0 );
 	m_GridListClienteAdmin->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance
@@ -2182,7 +2192,7 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 	wxBoxSizer* bSizer136;
 	bSizer136 = new wxBoxSizer( wxVERTICAL );
 
-	m_TablaAggProductoAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_TablaAggProductoAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
 	m_TablaAggProductoAdmin->CreateGrid( 0, 5 );
@@ -2203,6 +2213,7 @@ BaseEditarProducto::BaseEditarProducto( wxWindow* parent, wxWindowID id, const w
 
 	// Rows
 	m_TablaAggProductoAdmin->EnableDragRowSize( true );
+	m_TablaAggProductoAdmin->SetRowLabelSize( 0 );
 	m_TablaAggProductoAdmin->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Label Appearance

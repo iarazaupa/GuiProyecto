@@ -921,8 +921,8 @@
             <property name="permission">none</property>
             <object class="sizeritem" expanded="false">
               <property name="border">1</property>
-              <property name="flag">wxALL</property>
-              <property name="proportion">1</property>
+              <property name="flag">wxALL|wxALIGN_CENTER_HORIZONTAL</property>
+              <property name="proportion">0</property>
               <object class="wxGrid" expanded="false">
                 <property name="BottomDockable">1</property>
                 <property name="LeftDockable">1</property>
@@ -993,7 +993,7 @@
                 <property name="pos"></property>
                 <property name="resize">Resizable</property>
                 <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                <property name="row_label_size"></property>
+                <property name="row_label_size">0</property>
                 <property name="row_label_values"></property>
                 <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="row_sizes"></property>
@@ -1005,7 +1005,7 @@
                 <property name="tooltip"></property>
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
-                <property name="window_style"></property>
+                <property name="window_style">wxBORDER_SIMPLE</property>
                 <event name="OnGridCellLeftClick">ClickEnFila</event>
               </object>
             </object>
@@ -1289,7 +1289,7 @@
                 <property name="pos"></property>
                 <property name="resize">Resizable</property>
                 <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                <property name="row_label_size"></property>
+                <property name="row_label_size">0</property>
                 <property name="row_label_values"></property>
                 <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="row_sizes"></property>
@@ -1301,7 +1301,7 @@
                 <property name="tooltip"></property>
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
-                <property name="window_style"></property>
+                <property name="window_style">wxBORDER_SIMPLE</property>
               </object>
             </object>
           </object>
@@ -3851,7 +3851,7 @@
                 <property name="pos"></property>
                 <property name="resize">Resizable</property>
                 <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                <property name="row_label_size"></property>
+                <property name="row_label_size">0</property>
                 <property name="row_label_values"></property>
                 <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="row_sizes"></property>
@@ -3863,7 +3863,7 @@
                 <property name="tooltip"></property>
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
-                <property name="window_style"></property>
+                <property name="window_style">wxBORDER_SIMPLE</property>
                 <event name="OnGridSelectCell">ClickEnCelda</event>
               </object>
             </object>
@@ -4423,7 +4423,7 @@
                 <property name="pos"></property>
                 <property name="resize">Resizable</property>
                 <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                <property name="row_label_size"></property>
+                <property name="row_label_size">0</property>
                 <property name="row_label_values"></property>
                 <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="row_sizes"></property>
@@ -4435,7 +4435,7 @@
                 <property name="tooltip"></property>
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
-                <property name="window_style"></property>
+                <property name="window_style">wxBORDER_SIMPLE</property>
                 <event name="OnGridCellLeftClick">ClickEnCelda</event>
               </object>
             </object>
@@ -9118,7 +9118,7 @@
                     <property name="pos"></property>
                     <property name="resize">Resizable</property>
                     <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                    <property name="row_label_size"></property>
+                    <property name="row_label_size">0</property>
                     <property name="row_label_values"></property>
                     <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                     <property name="row_sizes"></property>
@@ -9130,7 +9130,7 @@
                     <property name="tooltip"></property>
                     <property name="window_extra_style"></property>
                     <property name="window_name"></property>
-                    <property name="window_style"></property>
+                    <property name="window_style">wxBORDER_SIMPLE</property>
                   </object>
                 </object>
               </object>
@@ -9280,7 +9280,7 @@
                     <property name="pos"></property>
                     <property name="resize">Resizable</property>
                     <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                    <property name="row_label_size"></property>
+                    <property name="row_label_size">0</property>
                     <property name="row_label_values"></property>
                     <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                     <property name="row_sizes"></property>
@@ -9292,7 +9292,7 @@
                     <property name="tooltip"></property>
                     <property name="window_extra_style"></property>
                     <property name="window_name"></property>
-                    <property name="window_style"></property>
+                    <property name="window_style">wxBORDER_SIMPLE</property>
                   </object>
                 </object>
               </object>
@@ -11889,7 +11889,7 @@
                 <property name="pos"></property>
                 <property name="resize">Resizable</property>
                 <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                <property name="row_label_size"></property>
+                <property name="row_label_size">0</property>
                 <property name="row_label_values"></property>
                 <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="row_sizes"></property>
@@ -11901,7 +11901,7 @@
                 <property name="tooltip"></property>
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
-                <property name="window_style"></property>
+                <property name="window_style">wxBORDER_SIMPLE</property>
                 <event name="OnGridCellLeftClick">ClickEnCelda</event>
               </object>
             </object>
@@ -12188,7 +12188,7 @@
             <property name="permission">none</property>
             <object class="sizeritem" expanded="false">
               <property name="border">5</property>
-              <property name="flag">wxALL</property>
+              <property name="flag">wxALL|wxALIGN_CENTER_HORIZONTAL</property>
               <property name="proportion">0</property>
               <object class="wxGrid" expanded="false">
                 <property name="BottomDockable">1</property>
@@ -12260,7 +12260,7 @@
                 <property name="pos"></property>
                 <property name="resize">Resizable</property>
                 <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                <property name="row_label_size"></property>
+                <property name="row_label_size">0</property>
                 <property name="row_label_values"></property>
                 <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="row_sizes"></property>
@@ -12272,7 +12272,7 @@
                 <property name="tooltip"></property>
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
-                <property name="window_style"></property>
+                <property name="window_style">wxBORDER_SIMPLE</property>
               </object>
             </object>
           </object>
@@ -12555,7 +12555,7 @@
                 <property name="pos"></property>
                 <property name="resize">Resizable</property>
                 <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                <property name="row_label_size"></property>
+                <property name="row_label_size">0</property>
                 <property name="row_label_values"></property>
                 <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="row_sizes"></property>
@@ -12567,7 +12567,7 @@
                 <property name="tooltip"></property>
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
-                <property name="window_style"></property>
+                <property name="window_style">wxBORDER_SIMPLE</property>
               </object>
             </object>
           </object>
@@ -12660,7 +12660,7 @@
         </object>
       </object>
     </object>
-    <object class="Frame" expanded="true">
+    <object class="Frame" expanded="false">
       <property name="aui_managed">0</property>
       <property name="aui_manager_style">wxAUI_MGR_DEFAULT</property>
       <property name="bg">wxSYS_COLOUR_WINDOW</property>
@@ -12689,7 +12689,7 @@
       <property name="window_name"></property>
       <property name="window_style">wxTAB_TRAVERSAL</property>
       <property name="xrc_skip_sizer">1</property>
-      <object class="wxBoxSizer" expanded="true">
+      <object class="wxBoxSizer" expanded="false">
         <property name="minimum_size"></property>
         <property name="name">bSizer132</property>
         <property name="orient">wxVERTICAL</property>
@@ -12767,11 +12767,11 @@
             </object>
           </object>
         </object>
-        <object class="sizeritem" expanded="true">
+        <object class="sizeritem" expanded="false">
           <property name="border">5</property>
           <property name="flag">wxALIGN_CENTER_HORIZONTAL</property>
           <property name="proportion">1</property>
-          <object class="wxBoxSizer" expanded="true">
+          <object class="wxBoxSizer" expanded="false">
             <property name="minimum_size"></property>
             <property name="name">bSizer134</property>
             <property name="orient">wxVERTICAL</property>
@@ -12850,7 +12850,7 @@
                 <property name="pos"></property>
                 <property name="resize">Resizable</property>
                 <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                <property name="row_label_size"></property>
+                <property name="row_label_size">0</property>
                 <property name="row_label_values"></property>
                 <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="row_sizes"></property>
@@ -12862,7 +12862,7 @@
                 <property name="tooltip"></property>
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
-                <property name="window_style"></property>
+                <property name="window_style">wxBORDER_SIMPLE</property>
               </object>
             </object>
           </object>
@@ -12955,7 +12955,7 @@
         </object>
       </object>
     </object>
-    <object class="Frame" expanded="true">
+    <object class="Frame" expanded="false">
       <property name="aui_managed">0</property>
       <property name="aui_manager_style">wxAUI_MGR_DEFAULT</property>
       <property name="bg">wxSYS_COLOUR_WINDOW</property>
@@ -12984,7 +12984,7 @@
       <property name="window_name"></property>
       <property name="window_style">wxTAB_TRAVERSAL</property>
       <property name="xrc_skip_sizer">1</property>
-      <object class="wxBoxSizer" expanded="true">
+      <object class="wxBoxSizer" expanded="false">
         <property name="minimum_size"></property>
         <property name="name">bSizer134</property>
         <property name="orient">wxVERTICAL</property>
@@ -13145,7 +13145,7 @@
                 <property name="pos"></property>
                 <property name="resize">Resizable</property>
                 <property name="row_label_horiz_alignment">wxALIGN_CENTER</property>
-                <property name="row_label_size"></property>
+                <property name="row_label_size">0</property>
                 <property name="row_label_values"></property>
                 <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                 <property name="row_sizes"></property>
@@ -13157,7 +13157,7 @@
                 <property name="tooltip"></property>
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
-                <property name="window_style"></property>
+                <property name="window_style">wxBORDER_SIMPLE</property>
                 <event name="OnGridSelectCell">ClickEnFila</event>
               </object>
             </object>
@@ -13813,20 +13813,20 @@
             </object>
           </object>
         </object>
-        <object class="sizeritem" expanded="true">
+        <object class="sizeritem" expanded="false">
           <property name="border">5</property>
           <property name="flag"></property>
           <property name="proportion">0</property>
-          <object class="wxBoxSizer" expanded="true">
+          <object class="wxBoxSizer" expanded="false">
             <property name="minimum_size"></property>
             <property name="name">bSizer153</property>
             <property name="orient">wxVERTICAL</property>
             <property name="permission">none</property>
-            <object class="sizeritem" expanded="true">
+            <object class="sizeritem" expanded="false">
               <property name="border">5</property>
               <property name="flag">wxALL</property>
               <property name="proportion">0</property>
-              <object class="wxButton" expanded="true">
+              <object class="wxButton" expanded="false">
                 <property name="BottomDockable">1</property>
                 <property name="LeftDockable">1</property>
                 <property name="RightDockable">1</property>

@@ -41,7 +41,7 @@ path=HijaAggClienteVend.cpp
 cursor=43:9
 [source]
 path=HijaVentaVend.cpp
-cursor=20:2
+cursor=22:9
 open=true
 [source]
 path=HijaMenuVentaVend.cpp
