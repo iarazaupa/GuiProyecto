@@ -16,7 +16,7 @@ tab_use_spaces=0
 explorer_path=.
 inspection_improving_template=wxString|>printf "%ls",${EXP}.m_impl._M_data()
 inherits_from=
-current_source=HijaMenuPrincipalVend.cpp
+current_source=HijaVentaVend.cpp
 path_char=\
 [source]
 path=Application.cpp
@@ -31,7 +31,7 @@ hide_symbols=1
 cursor=250:1
 [source]
 path=HijaMenuPrincipalVend.cpp
-cursor=110:22
+cursor=132:44
 open=true
 [source]
 path=HijaStockVend.cpp

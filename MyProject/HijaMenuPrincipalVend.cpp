@@ -9,7 +9,6 @@
 HijaMenuPrincipalVend::HijaMenuPrincipalVend(Sistema *sistema) : BaseMenuPrincipalVend(nullptr),m_sistema(sistema), m_filaSeleccionada(-1) {
 	CargarClientes();
 	m_TextoMenuPVend->SetHint("Ingrese DNI del cliente");
-	m_botonModfDatosClientes->Enable(false);
 }
 
 HijaMenuPrincipalVend::~HijaMenuPrincipalVend() {
@@ -17,8 +16,6 @@ HijaMenuPrincipalVend::~HijaMenuPrincipalVend() {
 }
 
 void HijaMenuPrincipalVend::CargarClientes() {
-	m_filaSeleccionada = -1;
-	m_botonModfDatosClientes->Enable(false);
 	if (m_TablaClientesVend->GetNumberRows() > 0)
 		m_TablaClientesVend->DeleteRows(0,m_TablaClientesVend->GetNumberRows());
 	
@@ -35,8 +32,6 @@ void HijaMenuPrincipalVend::CargarClientes() {
 			m_TablaClientesVend->SetCellValue(i, 2, clientes[i].getTelefono());
 		}
 	}
-	
-	m_TablaClientesVend->AutoSizeColumns();
 }
 
 void HijaMenuPrincipalVend::ClickBotonAggClienteVend(wxCommandEvent& event) {
@@ -72,7 +67,6 @@ void HijaMenuPrincipalVend::ClickBotonStockVend( wxCommandEvent& event )  {
 
 void HijaMenuPrincipalVend::ClickEnFila(wxGridEvent& event) {
 	m_filaSeleccionada = event.GetRow();
-	m_botonModfDatosClientes->Enable(m_filaSeleccionada >= 0);
 	event.Skip();
 }
 
