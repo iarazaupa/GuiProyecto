@@ -440,7 +440,7 @@ BaseVentaVend::BaseVentaVend( wxWindow* parent, wxWindowID id, const wxString& t
 	wxBoxSizer* bSizer25;
 	bSizer25 = new wxBoxSizer( wxHORIZONTAL );
 
-	m_staticText10 = new wxStaticText( this, wxID_ANY, wxT("ID del cliente para la venta:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText10 = new wxStaticText( this, wxID_ANY, wxT("DNI del cliente para la venta:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_staticText10->Wrap( -1 );
 	bSizer25->Add( m_staticText10, 0, wxALL|wxALIGN_CENTER_VERTICAL, 5 );
 
