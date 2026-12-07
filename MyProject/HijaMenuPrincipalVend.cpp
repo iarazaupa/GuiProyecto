@@ -67,7 +67,6 @@ void HijaMenuPrincipalVend::ClickBotonVenderVend(wxCommandEvent& event) {
 void HijaMenuPrincipalVend::ClickBotonStockVend( wxCommandEvent& event )  {
 	HijaStockVend *win = new HijaStockVend(m_sistema);
 	win->Show();
-	this->Close();
 }
 
 void HijaMenuPrincipalVend::ClickEnFila(wxGridEvent& event) {

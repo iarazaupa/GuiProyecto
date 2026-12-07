@@ -27,7 +27,6 @@ HijaStockVend::~HijaStockVend() {
 
 void HijaStockVend::ClickBotonVolverStockVend( wxCommandEvent& event )  {
 	HijaMenuPrincipalVend *win = new HijaMenuPrincipalVend(m_sistema);
-	win->Show();
 	Close();
 }
 
