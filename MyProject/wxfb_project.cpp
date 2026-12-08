@@ -236,7 +236,7 @@ BaseStockVend::BaseStockVend( wxWindow* parent, wxWindowID id, const wxString& t
 	bSizer12->Add( m_staticText3, 0, wxALL, 5 );
 
 
-	bSizer11->Add( bSizer12, 0, wxALIGN_CENTER_HORIZONTAL|wxTOP|wxBOTTOM, 14 );
+	bSizer11->Add( bSizer12, 0, wxALIGN_CENTER_HORIZONTAL, 14 );
 
 	wxBoxSizer* bSizer13;
 	bSizer13 = new wxBoxSizer( wxVERTICAL );
@@ -272,7 +272,7 @@ BaseStockVend::BaseStockVend( wxWindow* parent, wxWindowID id, const wxString& t
 	bSizer13->Add( m_TablaStockVend, 1, wxEXPAND, 0 );
 
 
-	bSizer11->Add( bSizer13, 1, wxEXPAND|wxLEFT|wxRIGHT, 18 );
+	bSizer11->Add( bSizer13, 1, wxALIGN_CENTER_HORIZONTAL, 18 );
 
 	wxBoxSizer* bSizer14;
 	bSizer14 = new wxBoxSizer( wxHORIZONTAL );
@@ -281,7 +281,7 @@ BaseStockVend::BaseStockVend( wxWindow* parent, wxWindowID id, const wxString& t
 	bSizer14->Add( m_BotonVolverStockVend, 0, wxALL, 5 );
 
 
-	bSizer11->Add( bSizer14, 0, wxEXPAND|wxALL, 18 );
+	bSizer11->Add( bSizer14, 0, wxALL, 18 );
 
 
 	this->SetSizer( bSizer11 );
@@ -441,29 +441,30 @@ BaseVentaVend::BaseVentaVend( wxWindow* parent, wxWindowID id, const wxString& t
 	bSizer24->Add( m_staticText9, 0, wxALL, 5 );
 
 
-	bSizer23->Add( bSizer24, 0, wxALIGN_CENTER_HORIZONTAL|wxTOP|wxBOTTOM, 14 );
+	bSizer23->Add( bSizer24, 0, wxALIGN_CENTER_HORIZONTAL|wxTOP, 14 );
 
 	wxBoxSizer* bSizer25;
 	bSizer25 = new wxBoxSizer( wxHORIZONTAL );
 
+	bSizer25->SetMinSize( wxSize( 300,-1 ) );
 	m_staticText10 = new wxStaticText( this, wxID_ANY, wxT("DNI del cliente:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_staticText10->Wrap( -1 );
-	bSizer25->Add( m_staticText10, 0, wxALIGN_CENTER_VERTICAL|wxRIGHT, 12 );
+	bSizer25->Add( m_staticText10, 0, wxALIGN_CENTER_VERTICAL, 12 );
 
 	m_TextoVentaVend = new wxTextCtrl( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer25->Add( m_TextoVentaVend, 1, wxEXPAND|wxALIGN_CENTER_VERTICAL, 0 );
+	bSizer25->Add( m_TextoVentaVend, 1, wxEXPAND, 0 );
 
 
-	bSizer23->Add( bSizer25, 0, wxEXPAND|wxLEFT|wxRIGHT|wxTOP, 24 );
+	bSizer23->Add( bSizer25, 0, wxALIGN_CENTER, 25 );
 
 	wxBoxSizer* bSizer143;
 	bSizer143 = new wxBoxSizer( wxVERTICAL );
 
 	m_BotonBuscarVentaVend = new wxButton( this, wxID_ANY, wxT("Buscar"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer143->Add( m_BotonBuscarVentaVend, 0, wxALL|wxALIGN_CENTER_HORIZONTAL, 5 );
+	bSizer143->Add( m_BotonBuscarVentaVend, 0, wxALL, 5 );
 
 
-	bSizer23->Add( bSizer143, 1, wxEXPAND|wxALL, 20 );
+	bSizer23->Add( bSizer143, 1, wxALIGN_CENTER_HORIZONTAL|wxALL, 20 );
 
 
 	this->SetSizer( bSizer23 );
@@ -1448,28 +1449,28 @@ BaseAdministradorContrasenia::BaseAdministradorContrasenia( wxWindow* parent, wx
 	m_staticText74->Wrap( -1 );
 	m_staticText74->SetFont( wxFont( 12, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD, false, wxT("Arial") ) );
 
-	bSizer92->Add( m_staticText74, 0, wxTOP|wxBOTTOM|wxALIGN_CENTER_HORIZONTAL, 16 );
+	bSizer92->Add( m_staticText74, 0, 0, 16 );
 
 
-	bSizer91->Add( bSizer92, 0, wxALIGN_CENTER_HORIZONTAL, 5 );
+	bSizer91->Add( bSizer92, 1, wxALIGN_CENTER_HORIZONTAL|wxALL, 20 );
 
 	wxBoxSizer* bSizer93;
 	bSizer93 = new wxBoxSizer( wxVERTICAL );
 
 	m_textIngreseContraseniaAdmin = new wxTextCtrl( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_PASSWORD|wxTE_PROCESS_ENTER );
-	bSizer93->Add( m_textIngreseContraseniaAdmin, 0, wxEXPAND|wxBOTTOM, 12 );
+	bSizer93->Add( m_textIngreseContraseniaAdmin, 0, wxALL|wxEXPAND, 12 );
 
 
-	bSizer91->Add( bSizer93, 0, wxEXPAND|wxLEFT|wxRIGHT, 32 );
+	bSizer91->Add( bSizer93, 1, wxEXPAND, 0 );
 
 	wxBoxSizer* bSizer94;
 	bSizer94 = new wxBoxSizer( wxVERTICAL );
 
 	m_botonIngresarAdmin = new wxButton( this, wxID_ANY, wxT("Ingresar"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer94->Add( m_botonIngresarAdmin, 0, wxALL, 0 );
+	bSizer94->Add( m_botonIngresarAdmin, 1, wxALL, 0 );
 
 
-	bSizer91->Add( bSizer94, 0, wxALIGN_CENTER_HORIZONTAL|wxBOTTOM, 16 );
+	bSizer91->Add( bSizer94, 1, wxALIGN_CENTER_HORIZONTAL|wxALL, 20 );
 
 
 	this->SetSizer( bSizer91 );
