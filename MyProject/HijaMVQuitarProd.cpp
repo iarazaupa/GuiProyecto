@@ -3,11 +3,22 @@
 #include "Venta.h"
 #include "Sistema.h"
 #include "Producto.h"
+#include "EstilosUI.h"
 #include <wx/msgdlg.h>
 
 HijaMVQuitarProd::HijaMVQuitarProd(wxWindow *parent, Sistema *sistema, Venta *venta) : BaseMVQuitarProd(parent),m_sistema(sistema),m_venta(venta){
-	m_TablaQuitarProdVend->EnableEditing(false);
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText15);
+	EstilosUI::EstilizarEtiqueta(m_staticText16, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText19, false, true);
+	EstilosUI::EstilizarCampo(m_textIDQuitarProdVend, "ID del producto", 150);
+	EstilosUI::EstilizarCampo(m_textCantQuitarProdVend, "Cantidad", 150);
+	EstilosUI::EstilizarTabla(m_TablaQuitarProdVend, true);
+	EstilosUI::EstilizarBotonPeligro(m_BotonEliminarQuitProdVend, 140, true);
+	EstilosUI::EstilizarBotonSutil(m_BotonVolver, 110);
+
 	CargarGrilla();
+	Layout();
 }
 
 HijaMVQuitarProd::~HijaMVQuitarProd() {
@@ -35,7 +46,7 @@ void HijaMVQuitarProd::CargarGrilla() {
 		m_TablaQuitarProdVend->SetCellValue(fila, 2, wxString::Format("%.2f", p->GetPrecio()));
 		m_TablaQuitarProdVend->SetCellValue(fila, 3, wxString::Format("%d", detalles[i].GetCantidad()));
 	}
-	
+	EstilosUI::AjustarTabla(m_TablaQuitarProdVend, {0, 2, 3});
 }
 
 void HijaMVQuitarProd::ClickEnCelda( wxGridEvent& event )  {

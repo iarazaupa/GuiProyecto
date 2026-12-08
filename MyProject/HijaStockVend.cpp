@@ -1,9 +1,15 @@
 #include "HijaStockVend.h"
 #include "HijaMenuPrincipalVend.h"
 #include "Sistema.h"
+#include "EstilosUI.h"
 
 
 HijaStockVend::HijaStockVend(Sistema *sistema) : BaseStockVend(nullptr), m_sistema(sistema) {
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText3);
+	EstilosUI::EstilizarTabla(m_TablaStockVend, true);
+	EstilosUI::EstilizarBotonSutil(m_BotonVolverStockVend, 110);
+
 	vector<Producto> GrillaStock;
 	bool seGuardo = m_sistema->ListarProductos(GrillaStock);
 	
@@ -19,6 +25,8 @@ HijaStockVend::HijaStockVend(Sistema *sistema) : BaseStockVend(nullptr), m_siste
 		m_TablaStockVend->SetCellValue(i, 3, wxString::Format("%.2f", p.GetPrecio()));
 		m_TablaStockVend->SetCellValue(i, 4, wxString::Format("%d", p.GetStock()));
 	}
+	EstilosUI::AjustarTabla(m_TablaStockVend, {0, 3, 4}, 4, 5);
+	Layout();
 }
 
 HijaStockVend::~HijaStockVend() {
@@ -26,7 +34,6 @@ HijaStockVend::~HijaStockVend() {
 }
 
 void HijaStockVend::ClickBotonVolverStockVend( wxCommandEvent& event )  {
-	HijaMenuPrincipalVend *win = new HijaMenuPrincipalVend(m_sistema);
 	Close();
 }
 

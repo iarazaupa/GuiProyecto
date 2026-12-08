@@ -2,11 +2,26 @@
 #include "Sistema.h"
 #include <wx/msgdlg.h>
 #include "HijaMenuAdmin.h"
+#include "EstilosUI.h"
 
 HijaAggClienteAdmin::HijaAggClienteAdmin(wxWindow *parent, Sistema *sistema)
 	: BaseAggClienteAdmin(parent), m_sistema(sistema), m_padre(parent) {
 	
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText4);
+	EstilosUI::EstilizarEtiqueta(m_staticText5, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText6, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText7, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText8, false, true);
+	EstilosUI::EstilizarCampo(m_textDNIAggClienteVend, "Ej: 40123456");
+	EstilosUI::EstilizarCampo(m_textNomAggClienteAdmin, "Nombre y apellido");
+	EstilosUI::EstilizarCampo(m_textEmailAggClienteVend, "correo@ejemplo.com");
+	EstilosUI::EstilizarCampo(m_textTelAggClienteAdmin, "Ej: 342-5001234");
+	EstilosUI::EstilizarBotonPrimario(m_BotonAgregarAggClienteAdmin, 150);
+	EstilosUI::EstilizarBotonSutil(m_buttonVolver, 110);
+
 	Bind(wxEVT_CLOSE_WINDOW, &HijaAggClienteAdmin::AlCerrar, this);
+	Layout();
 }
 
 HijaAggClienteAdmin::~HijaAggClienteAdmin() {
@@ -43,12 +58,12 @@ void HijaAggClienteAdmin::ClickBtnAggClienteAdmin(wxCommandEvent& event)
 	m_textEmailAggClienteVend->Clear();
 	m_textTelAggClienteAdmin->Clear();
 }
+
 void HijaAggClienteAdmin::AlCerrar(wxCloseEvent& event)
 {
 	m_padre->Enable();
 	event.Skip();
 }
-
 
 void HijaAggClienteAdmin::ClickBotonVolver( wxCommandEvent& event )  {
 	Close();

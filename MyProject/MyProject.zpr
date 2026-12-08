@@ -31,7 +31,7 @@ hide_symbols=1
 cursor=250:1
 [source]
 path=HijaMenuPrincipalVend.cpp
-cursor=71:1
+cursor=20:1
 open=true
 [source]
 path=HijaStockVend.cpp

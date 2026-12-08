@@ -1,9 +1,15 @@
 #include "HijaListClienteAdmin.h"
 #include "Sistema.h"
+#include "EstilosUI.h"
 
 HijaListClienteAdmin::HijaListClienteAdmin(wxWindow *parent, Sistema *sistema)
 	: BaseListClienteAdmin(parent), m_sistema(sistema), m_padre(parent) {
 	
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText91);
+	EstilosUI::EstilizarTabla(m_GridListClienteAdmin, true);
+	EstilosUI::EstilizarBotonSutil(m_BotonVolver, 110);
+
 	Bind(wxEVT_CLOSE_WINDOW, &HijaListClienteAdmin::AlCerrar, this);
 	
 	vector<Cliente> clientes;
@@ -23,6 +29,8 @@ HijaListClienteAdmin::HijaListClienteAdmin(wxWindow *parent, Sistema *sistema)
 		m_GridListClienteAdmin->SetCellValue(i, 1, wxString(c.getNombre()));
 		m_GridListClienteAdmin->SetCellValue(i, 2, wxString(c.getTelefono()));
 	}
+	EstilosUI::AjustarTabla(m_GridListClienteAdmin, {0});
+	Layout();
 }
 
 HijaListClienteAdmin::~HijaListClienteAdmin() {

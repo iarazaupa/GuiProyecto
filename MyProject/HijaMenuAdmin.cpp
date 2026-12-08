@@ -9,10 +9,26 @@
 #include "HijaEditarProducto.h"
 #include "HijaQuitarProductoAdmin.h"
 #include "HijaVentasAdmin.h"
+#include "EstilosUI.h"
 
 HijaMenuAdmin::HijaMenuAdmin(Sistema *sistema)
 	: BaseMenuAdmin(nullptr), m_sistema(sistema)
 {
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText75);
+	EstilosUI::EstilizarSubtitulo(m_staticText76);
+	EstilosUI::EstilizarSubtitulo(m_staticText77);
+	EstilosUI::EstilizarTabla(m_gridVentasDelMes, true);
+	EstilosUI::EstilizarTabla(m_gridProductoStockBajo, true);
+	EstilosUI::EstilizarBotonPrimario(m_BotonAggProdAdmin, 145);
+	EstilosUI::EstilizarBotonSecundario(m_BotonAggClienteAdmin, 140);
+	EstilosUI::EstilizarBotonSecundario(m_BotonVerListClienteAdmin, 145);
+	EstilosUI::EstilizarBotonSecundario(m_BotonVerListProdAdmin, 150);
+	EstilosUI::EstilizarBotonSecundario(m_BotonEditarProductoAdmin, 140);
+	EstilosUI::EstilizarBotonSecundario(m_BotonVerVentasAdmin, 130);
+	EstilosUI::EstilizarBotonPeligro(m_BotonQuitarProdAdmin, 145, false);
+	EstilosUI::EstilizarBotonSutil(m_BotonMenuPrincipalAdmin, 140);
+
 	//Grilla de Stock Bajo
 	vector<Producto> GrillaStockBajo = m_sistema->StockBajo();
 	
@@ -52,7 +68,10 @@ HijaMenuAdmin::HijaMenuAdmin(Sistema *sistema)
 			m_gridVentasDelMes->SetCellValue(fila, 2, wxString::Format("%.2f", totalDineroMeses[i]));
 		}
 	}
+	EstilosUI::AjustarTabla(m_gridVentasDelMes, {0, 2});
+	EstilosUI::AjustarTabla(m_gridProductoStockBajo, {0, 2, 3}, 3, 5);
 	m_BotonVerVentasAdmin->Bind(wxEVT_BUTTON, &HijaMenuAdmin::ClickBotonVerVentas, this);
+	Layout();
 }
 
 HijaMenuAdmin::~HijaMenuAdmin() {

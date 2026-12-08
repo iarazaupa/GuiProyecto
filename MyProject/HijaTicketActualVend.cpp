@@ -1,6 +1,26 @@
 #include "HijaTicketActualVend.h"
+#include "EstilosUI.h"
 
 HijaTicketActualVend::HijaTicketActualVend(wxWindow *parent, Venta* venta) : BaseTicketActual(parent) {
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText20);
+	EstilosUI::EstilizarEtiqueta(m_staticText21, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText23, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText25, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText27, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText29, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText31, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText33, true, false);
+	EstilosUI::EstilizarSubtitulo(m_staticText35);
+	EstilosUI::EstilizarEtiqueta(m_textVentaID, false, true);
+	EstilosUI::EstilizarEtiqueta(m_textCliente, false, true);
+	EstilosUI::EstilizarEtiqueta(m_textProducto);
+	EstilosUI::EstilizarEtiqueta(m_textCantidad);
+	EstilosUI::EstilizarEtiqueta(m_textPrecioUnitario);
+	EstilosUI::EstilizarEtiqueta(m_textSubtotal);
+	EstilosUI::EstilizarEtiqueta(m_textFecha);
+	EstilosUI::EstilizarSubtitulo(m_textTotal);
+
 	if (venta == nullptr) return;
 	
 	venta->CalcularTotal();

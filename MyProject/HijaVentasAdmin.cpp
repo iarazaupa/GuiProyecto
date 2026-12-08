@@ -1,10 +1,15 @@
 #include "HijaVentasAdmin.h"
+#include "EstilosUI.h"
 
 HijaVentasAdmin::HijaVentasAdmin(wxWindow *parent, Sistema *sistema)
 	: BaseVentasAdmin(parent), m_sistema(sistema), m_padre(parent) {
 	
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText90);
+	EstilosUI::EstilizarTabla(m_GridVentasAdmin, true);
+	EstilosUI::EstilizarBotonSutil(m_BotonVolver, 110);
+
 	Bind(wxEVT_CLOSE_WINDOW, &HijaVentasAdmin::AlCerrar, this);
-	m_GridVentasAdmin->EnableEditing(false);
 	
 	if (m_GridVentasAdmin->GetNumberRows() > 0) {
 		m_GridVentasAdmin->DeleteRows(0, m_GridVentasAdmin->GetNumberRows());
@@ -38,7 +43,8 @@ HijaVentasAdmin::HijaVentasAdmin(wxWindow *parent, Sistema *sistema)
 		m_GridVentasAdmin->SetCellValue(fila, 4, wxString(ventas[i].Getfecha()));
 	}
 	
-	m_GridVentasAdmin->AutoSizeColumns();
+	EstilosUI::AjustarTabla(m_GridVentasAdmin, {0, 2, 3});
+	Layout();
 }
 void HijaVentasAdmin::AlCerrar(wxCloseEvent& event)
 {

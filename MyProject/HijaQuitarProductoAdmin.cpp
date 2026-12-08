@@ -1,12 +1,19 @@
 #include "HijaQuitarProductoAdmin.h"
+#include "EstilosUI.h"
 #include <wx/msgdlg.h>
 
 HijaQuitarProductoAdmin::HijaQuitarProductoAdmin(wxWindow *parent, Sistema *sistema)
-	: BaseQuitarProductoAdmin(parent), m_sistema(sistema), m_padre(parent) {
+	: BaseQuitarProductoAdmin(parent), m_sistema(sistema), m_padre(parent), m_idProductoSeleccionado(-1) {
 	
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText88);
+	EstilosUI::EstilizarTabla(m_GridQuitarProducAdmin, true);
+	EstilosUI::EstilizarBotonPeligro(m_BotonEliminarAdmin, 140, true);
+	EstilosUI::EstilizarBotonSutil(m_BotonVolver, 110);
+
 	Bind(wxEVT_CLOSE_WINDOW, &HijaQuitarProductoAdmin::AlCerrar, this);
-	m_GridQuitarProducAdmin->EnableEditing(false);
 	CargarTabla();
+	Layout();
 }
 
 HijaQuitarProductoAdmin::~HijaQuitarProductoAdmin() {
@@ -30,6 +37,7 @@ void HijaQuitarProductoAdmin::CargarTabla() {
 		m_GridQuitarProducAdmin->SetCellValue(fila, 0, wxString::Format("%d", productos[i].GetID()));
 		m_GridQuitarProducAdmin->SetCellValue(fila, 1, wxString(productos[i].GetNombre()));
 	}
+	EstilosUI::AjustarTabla(m_GridQuitarProducAdmin, {0});
 }
 
 void HijaQuitarProductoAdmin::ClickEnCelda(wxGridEvent& event) {

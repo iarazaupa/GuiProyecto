@@ -1,4 +1,5 @@
 #include "HijaEditarProducto.h"
+#include "EstilosUI.h"
 #include <wx/msgdlg.h>
 
 void HijaEditarProducto::CargarTabla()
@@ -35,6 +36,7 @@ void HijaEditarProducto::CargarTabla()
 		if (m_TablaAggProductoAdmin->GetNumberCols() > 4)
 			m_TablaAggProductoAdmin->SetCellValue(i, 4, wxString::Format("%d", productos[i].GetStock()));
 	}
+	EstilosUI::AjustarTabla(m_TablaAggProductoAdmin, {0, 3, 4}, 4, 5);
 }
 
 
@@ -55,9 +57,24 @@ void HijaEditarProducto::CargarCategorias()
 
 HijaEditarProducto::HijaEditarProducto(wxWindow *parent,Sistema *sistema): BaseEditarProducto(parent), m_sistema(sistema), m_padre(parent)
 {
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText92);
+	EstilosUI::EstilizarTabla(m_TablaAggProductoAdmin, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText93, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText97, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText98, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText99, false, true);
+	EstilosUI::EstilizarCampo(m_TextNomAdmin, "Nombre", 140);
+	EstilosUI::EstilizarCombo(m_BoxCategoriaAdmin, 140);
+	EstilosUI::EstilizarCampo(m_TextPrecioAdmin, "0.00", 110);
+	EstilosUI::EstilizarCampo(m_TextStockAdmin, "0", 90);
+	EstilosUI::EstilizarBotonPrimario(m_BotonGuardarAdmin, 150);
+	EstilosUI::EstilizarBotonSutil(m_BotonVolver, 110);
+
 	Bind(wxEVT_CLOSE_WINDOW, &HijaEditarProducto::AlCerrar, this);
 	CargarCategorias();
 	CargarTabla();
+	Layout();
 }
 
 void HijaEditarProducto::AlCerrar(wxCloseEvent& event)
@@ -83,8 +100,8 @@ void HijaEditarProducto::ClickEnFila(wxGridEvent& event)
 	m_TextNomAdmin->SetValue(
 							 m_TablaAggProductoAdmin->GetCellValue(fila, 1));
 	
-	// Categoría (solo si existe la columna)
-	// Categoría
+	// CategorÃ­a (solo si existe la columna)
+	// CategorÃ­a
 	if (m_TablaAggProductoAdmin->GetNumberCols() > 2)
 	{
 		wxString categoria = m_TablaAggProductoAdmin->GetCellValue(fila, 2);
@@ -97,7 +114,7 @@ void HijaEditarProducto::ClickEnFila(wxGridEvent& event)
 		
 		if (indice != wxNOT_FOUND)
 		{
-			// Si la categoría ya existe, la selecciona
+			// Si la categorÃ­a ya existe, la selecciona
 			m_BoxCategoriaAdmin->SetSelection(indice);
 		}
 		else

@@ -49,7 +49,7 @@ class BasePrincipal : public wxFrame
 
 	public:
 
-		BasePrincipal( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Principal"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 1000,450 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BasePrincipal( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Ventas y Stock — Inicio"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 960,500 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BasePrincipal();
 
@@ -84,7 +84,7 @@ class BaseMenuPrincipalVend : public wxFrame
 
 	public:
 
-		BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor - Menu Principal"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 1000,450 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor — Panel Principal"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 940,560 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseMenuPrincipalVend();
 
@@ -108,7 +108,7 @@ class BaseStockVend : public wxFrame
 
 	public:
 
-		BaseStockVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor - Stock"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseStockVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor — Stock de Productos"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 780,500 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseStockVend();
 
@@ -141,7 +141,7 @@ class BaseAggClienteVend : public wxFrame
 
 	public:
 
-		BaseAggClienteVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor - Agregar Cliente"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseAggClienteVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor — Agregar Cliente"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 460,390 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseAggClienteVend();
 
@@ -166,7 +166,7 @@ class BaseVentaVend : public wxFrame
 
 	public:
 
-		BaseVentaVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor - Venta"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 398,147 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseVentaVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor — Iniciar Venta"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 460,240 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseVentaVend();
 
@@ -186,6 +186,9 @@ class BaseMenuVentaVend : public wxFrame
 		wxButton* m_BotonAggProductoMenuVentaVend;
 		wxButton* m_BotonQuitProductoMenuVentaVend;
 		wxButton* m_BotonTicketMenuVentaVend;
+		wxStaticText* m_staticTextResumen;
+		wxGrid* m_GridTicketResumen;
+		wxStaticText* m_textTotalResumen;
 		wxButton* m_BotonConfVentaMenuVentaVend;
 		wxButton* m_BotonVolver;
 
@@ -199,7 +202,7 @@ class BaseMenuVentaVend : public wxFrame
 
 	public:
 
-		BaseMenuVentaVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor - Menu de Venta"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseMenuVentaVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor — Menú de Venta"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 860,520 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseMenuVentaVend();
 
@@ -231,7 +234,7 @@ class BaseMVAggProductoVend : public wxFrame
 
 	public:
 
-		BaseMVAggProductoVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Menu Venta - Agregar Producto"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseMVAggProductoVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Venta — Agregar Producto"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 760,540 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseMVAggProductoVend();
 
@@ -262,7 +265,7 @@ class BaseMVQuitarProd : public wxFrame
 
 	public:
 
-		BaseMVQuitarProd( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Menu Venta - Quitar Producto"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,316 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseMVQuitarProd( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Venta — Quitar Producto"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 680,480 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseMVQuitarProd();
 
@@ -296,7 +299,7 @@ class BaseTicketActual : public wxDialog
 
 	public:
 
-		BaseTicketActual( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Ticket Actual"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = wxDEFAULT_DIALOG_STYLE );
+		BaseTicketActual( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Ticket Actual"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 440,460 ), long style = wxDEFAULT_DIALOG_STYLE );
 
 		~BaseTicketActual();
 
@@ -331,7 +334,7 @@ class BaseVentaConfirmadaVend : public wxDialog
 
 	public:
 
-		BaseVentaConfirmadaVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Ticket Confirmado"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 218,311 ), long style = wxDEFAULT_DIALOG_STYLE );
+		BaseVentaConfirmadaVend( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Ticket Confirmado"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 440,500 ), long style = wxDEFAULT_DIALOG_STYLE );
 
 		~BaseVentaConfirmadaVend();
 
@@ -357,7 +360,7 @@ class BaseBuscarClienteResult : public wxDialog
 
 	public:
 
-		BaseBuscarClienteResult( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 218,311 ), long style = wxDEFAULT_DIALOG_STYLE );
+		BaseBuscarClienteResult( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Detalle del Cliente"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 380,320 ), long style = wxDEFAULT_DIALOG_STYLE );
 
 		~BaseBuscarClienteResult();
 
@@ -390,7 +393,7 @@ class BaseModificarCliente : public wxFrame
 
 	public:
 
-		BaseModificarCliente( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseModificarCliente( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Vendedor — Modificar Cliente"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 480,410 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseModificarCliente();
 
@@ -414,7 +417,7 @@ class BaseAdministradorContrasenia : public wxDialog
 
 	public:
 
-		BaseAdministradorContrasenia( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 218,311 ), long style = wxDEFAULT_DIALOG_STYLE );
+		BaseAdministradorContrasenia( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Acceso Administrador"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 380,230 ), long style = wxDEFAULT_DIALOG_STYLE );
 
 		~BaseAdministradorContrasenia();
 
@@ -455,7 +458,7 @@ class BaseMenuAdmin : public wxFrame
 
 	public:
 
-		BaseMenuAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 586,407 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseMenuAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Administrador — Panel de Control"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 940,580 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseMenuAdmin();
 
@@ -488,7 +491,7 @@ class BaseAggClienteAdmin : public wxFrame
 
 	public:
 
-		BaseAggClienteAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseAggClienteAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Administrador — Agregar Cliente"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 460,390 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseAggClienteAdmin();
 
@@ -522,7 +525,7 @@ class BaseAggProductoAdmin : public wxFrame
 
 	public:
 
-		BaseAggProductoAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseAggProductoAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Administrador — Agregar Producto"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 480,440 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseAggProductoAdmin();
 
@@ -549,7 +552,7 @@ class BaseQuitarProductoAdmin : public wxFrame
 
 	public:
 
-		BaseQuitarProductoAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseQuitarProductoAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Administrador — Eliminar Producto"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 620,480 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseQuitarProductoAdmin();
 
@@ -573,7 +576,7 @@ class BaseListProdAdmin : public wxFrame
 
 	public:
 
-		BaseListProdAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 516,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseListProdAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Administrador — Lista de Productos"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 780,500 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseListProdAdmin();
 
@@ -597,7 +600,7 @@ class BaseVentasAdmin : public wxFrame
 
 	public:
 
-		BaseVentasAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 529,298 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseVentasAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Administrador — Historial de Ventas"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 780,500 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseVentasAdmin();
 
@@ -621,7 +624,7 @@ class BaseListClienteAdmin : public wxFrame
 
 	public:
 
-		BaseListClienteAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseListClienteAdmin( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Administrador — Lista de Clientes"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 720,480 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseListClienteAdmin();
 
@@ -656,7 +659,7 @@ class BaseEditarProducto : public wxFrame
 
 	public:
 
-		BaseEditarProducto( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,297 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		BaseEditarProducto( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Administrador — Editar Producto"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 800,540 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~BaseEditarProducto();
 

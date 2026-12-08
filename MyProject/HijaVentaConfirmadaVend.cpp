@@ -1,9 +1,30 @@
 #include "HijaVentaConfirmadaVend.h"
 #include "wxfb_project.h"
 #include "Venta.h"
+#include "EstilosUI.h"
 
 
 HijaVentaConfirmadaVend::HijaVentaConfirmadaVend(wxWindow *parent, Venta *venta) : BaseVentaConfirmadaVend(parent) {
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText20);
+	EstilosUI::EstilizarEtiqueta(m_staticText21, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText23, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText25, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText27, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText29, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText31, true, false);
+	EstilosUI::EstilizarEtiqueta(m_staticText33, true, false);
+	EstilosUI::EstilizarSubtitulo(m_staticText35);
+	EstilosUI::EstilizarEtiqueta(m_textVentaConfID, false, true);
+	EstilosUI::EstilizarEtiqueta(m_textClienteConf, false, true);
+	EstilosUI::EstilizarEtiqueta(m_textProductoConf);
+	EstilosUI::EstilizarEtiqueta(m_textCantidadConf);
+	EstilosUI::EstilizarEtiqueta(m_textPrecioUnitarioConf);
+	EstilosUI::EstilizarEtiqueta(m_textSubtotalConf);
+	EstilosUI::EstilizarEtiqueta(m_textFechaConf);
+	EstilosUI::EstilizarSubtitulo(m_textTotalConf);
+	EstilosUI::EstilizarBotonPrimario(m_MenuPrincipalVConf, 160);
+
 	m_MenuPrincipalVConf->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {
 		EndModal(wxID_OK);
 	});

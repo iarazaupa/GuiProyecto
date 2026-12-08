@@ -1,9 +1,20 @@
 #include "HijaMVAggProductoVend.h"
 #include "Venta.h"
 #include "Sistema.h"
+#include "EstilosUI.h"
 #include <wx/msgdlg.h>
 
 HijaMVAggProductoVend::HijaMVAggProductoVend(wxWindow *parent, Sistema *sistema, Venta *venta): BaseMVAggProductoVend(parent), m_sistema(sistema), m_venta(venta), m_producto(nullptr){
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText12);
+	EstilosUI::EstilizarEtiqueta(m_staticText13, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText131, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText14, false, true);
+	EstilosUI::EstilizarCombo(m_categoria);
+	EstilosUI::EstilizarCampo(m_IDProdVend1, "Seleccione en tabla o ingrese ID");
+	EstilosUI::EstilizarCampo(m_CantidadVend, "Ej: 1");
+	EstilosUI::EstilizarTabla(m_TablaAggProductoVend, true);
+	EstilosUI::EstilizarBotonPrimario(m_BotonAggProductoVend, 150);
 
 	CargarGrillaProductos();
 	
@@ -15,6 +26,7 @@ HijaMVAggProductoVend::HijaMVAggProductoVend(wxWindow *parent, Sistema *sistema,
 	if (m_categoria->GetCount() > 0) {
 		m_categoria->SetSelection(0);
 	}
+	Layout();
 }
 
 HijaMVAggProductoVend::~HijaMVAggProductoVend()
@@ -40,6 +52,7 @@ void HijaMVAggProductoVend::CargarGrillaProductos ( ) {
 		m_TablaAggProductoVend->SetCellValue(i, 3, wxString::Format("%.2f", p.GetPrecio()));
 		m_TablaAggProductoVend->SetCellValue(i, 4, wxString::Format("%d", p.GetStock()));
 	}
+	EstilosUI::AjustarTabla(m_TablaAggProductoVend, {0, 3, 4}, 4, 5);
 }
 
 
@@ -64,7 +77,7 @@ void HijaMVAggProductoVend::ClickEnCelda(wxGridEvent& event)
 //{
 //	if (m_producto == nullptr)
 //	{
-//		wxMessageBox("No hay ning˙n producto seleccionado.");
+//		wxMessageBox("No hay ning√∫n producto seleccionado.");
 //		return;
 //	}
 //	
@@ -90,7 +103,7 @@ void HijaMVAggProductoVend::ClickBotonAggProducto(wxCommandEvent& event)
 		!m_CantidadVend->GetValue().ToLong(&cantidad) ||
 		idProducto <= 0 || cantidad <= 0)
 	{
-		wxMessageBox(wxString::FromUTF8("Ingrese un ID y una cantidad v·lidos mayores a 0."));
+		wxMessageBox(wxString::FromUTF8("Ingrese un ID y una cantidad v√°lidos mayores a 0."));
 		return;
 	}
 	
@@ -117,7 +130,7 @@ void HijaMVAggProductoVend::BuscarPorCategoria(wxCommandEvent& event)
 {
 	wxString categoria = m_categoria->GetValue();
 	
-	// Si est· vacÌo, mostrar todos los productos
+	// Si est√° vac√≠o, mostrar todos los productos
 	if (categoria.IsEmpty())
 	{
 		CargarGrillaProductos();
@@ -156,5 +169,6 @@ void HijaMVAggProductoVend::BuscarPorCategoria(wxCommandEvent& event)
 			fila++;
 		}
 	}
+	EstilosUI::AjustarTabla(m_TablaAggProductoVend, {0, 3, 4}, 4, 5);
 }
 

@@ -3,9 +3,16 @@
 #include <wx/msgdlg.h>
 #include "HijaMenuVentaVend.h"
 #include "wxfb_project.h"
+#include "EstilosUI.h"
 
 HijaVentaVend::HijaVentaVend(Sistema *sistema) : BaseVentaVend(nullptr),  m_sistema(sistema) {
-	
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText9);
+	EstilosUI::EstilizarEtiqueta(m_staticText10, false, true);
+	EstilosUI::EstilizarCampo(m_TextoVentaVend, "Ingrese DNI del cliente...", 180);
+	EstilosUI::EstilizarBotonPrimario(m_BotonBuscarVentaVend, 150);
+	m_BotonBuscarVentaVend->SetDefault();
+	Layout();
 }
 
 HijaVentaVend::~HijaVentaVend() {
@@ -19,7 +26,7 @@ void HijaVentaVend::ClickBotonBuscar(wxCommandEvent& event)
 	
 	if (idCliente <= 0)
 	{
-		wxMessageBox("Ingrese un ID válido.");
+		wxMessageBox("Ingrese un ID vÃ¡lido.");
 		return;
 	}
 	
@@ -29,7 +36,7 @@ void HijaVentaVend::ClickBotonBuscar(wxCommandEvent& event)
 	{
 		HijaMenuVentaVend* ventana = new HijaMenuVentaVend(m_sistema, m_idCliente);
 		
-		// Cuando se cierre el menú de venta, cerrar esta ventana también
+		// Cuando se cierre el menÃº de venta, cerrar esta ventana tambiÃ©n
 		ventana->Bind(wxEVT_CLOSE_WINDOW, [this](wxCloseEvent& e) {
 			this->Close();
 			e.Skip();

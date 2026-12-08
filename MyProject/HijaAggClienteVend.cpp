@@ -1,8 +1,21 @@
 #include "HijaAggClienteVend.h"
+#include "EstilosUI.h"
 #include <wx/msgdlg.h>
 
 HijaAggClienteVend::HijaAggClienteVend(Sistema *sistema) : BaseAggClienteVend(nullptr), m_sistema(sistema) {
-	
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText4);
+	EstilosUI::EstilizarEtiqueta(m_staticText5, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText6, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText7, false, true);
+	EstilosUI::EstilizarEtiqueta(m_staticText8, false, true);
+	EstilosUI::EstilizarCampo(m_textDNIAggClienteVend, "Ej: 40123456");
+	EstilosUI::EstilizarCampo(m_textNomAggClienteVend, "Nombre y apellido");
+	EstilosUI::EstilizarCampo(m_textEmailAggClienteVend, "correo@ejemplo.com");
+	EstilosUI::EstilizarCampo(m_textTelAggClienteVend, "Ej: 342-5001234");
+	EstilosUI::EstilizarBotonPrimario(m_BotonAgregarAggClienteVend, 150);
+	EstilosUI::EstilizarBotonSutil(m_BotonVolver, 110);
+	Layout();
 }
 
 HijaAggClienteVend::~HijaAggClienteVend() {

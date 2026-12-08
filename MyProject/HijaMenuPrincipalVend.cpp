@@ -4,11 +4,22 @@
 #include "HijaStockVend.h"
 #include "HijaModificarCliente.h"
 #include "HijaPrincipal.h"
+#include "EstilosUI.h"
 #include <wx/msgdlg.h>
 
 HijaMenuPrincipalVend::HijaMenuPrincipalVend(Sistema *sistema) : BaseMenuPrincipalVend(nullptr),m_sistema(sistema), m_filaSeleccionada(-1) {
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText2);
+	EstilosUI::EstilizarBotonPrimario(m_BotonVenderVend, 140);
+	EstilosUI::EstilizarBotonSecundario(m_BotonAggClienteVend, 150);
+	EstilosUI::EstilizarBotonSecundario(m_BotonVerstockVend, 140);
+	EstilosUI::EstilizarBotonSecundario(m_botonModfDatosClientes, 160);
+	EstilosUI::EstilizarBotonSutil(m_BotonVolverVend, 110);
+	EstilosUI::EstilizarCampo(m_TextoMenuPVend, "Buscar cliente por DNI...", 240);
+	EstilosUI::EstilizarTabla(m_TablaClientesVend, true);
+
 	CargarClientes();
-	m_TextoMenuPVend->SetHint("Ingrese DNI del cliente");
+	Layout();
 }
 
 HijaMenuPrincipalVend::~HijaMenuPrincipalVend() {
@@ -32,6 +43,7 @@ void HijaMenuPrincipalVend::CargarClientes() {
 			m_TablaClientesVend->SetCellValue(i, 2, clientes[i].getTelefono());
 		}
 	}
+	EstilosUI::AjustarTabla(m_TablaClientesVend, {0});
 }
 
 void HijaMenuPrincipalVend::ClickBotonAggClienteVend(wxCommandEvent& event) {
@@ -107,7 +119,7 @@ void HijaMenuPrincipalVend::ClickBotonVolverVend( wxCommandEvent& event )  {
 void HijaMenuPrincipalVend::FiltrarClientes( wxCommandEvent& event )  {
 	wxString texto = m_TextoMenuPVend->GetValue();
 	
-	// Eliminar cualquier car·cter que no sea un n˙mero
+	// Eliminar cualquier car√°cter que no sea un n√∫mero
 	wxString soloNumeros;
 	
 	for (int i = 0; i < texto.Length(); i++) {
@@ -115,14 +127,14 @@ void HijaMenuPrincipalVend::FiltrarClientes( wxCommandEvent& event )  {
 			soloNumeros += texto[i];
 	}
 	
-	// Si habÌa letras o sÌmbolos, actualizar el TextCtrl
+	// Si hab√≠a letras o s√≠mbolos, actualizar el TextCtrl
 	if (soloNumeros != texto) {
 		m_TextoMenuPVend->SetValue(soloNumeros);
 		m_TextoMenuPVend->SetInsertionPointEnd();
 		return;
 	}
 	
-	// Si est· vacÌo, mostrar todos los clientes
+	// Si est√° vac√≠o, mostrar todos los clientes
 	if (texto.IsEmpty()) {
 		CargarClientes();
 		return;
@@ -150,5 +162,6 @@ void HijaMenuPrincipalVend::FiltrarClientes( wxCommandEvent& event )  {
 			fila++;
 		}
 	}
+	EstilosUI::AjustarTabla(m_TablaClientesVend, {0});
 }
 

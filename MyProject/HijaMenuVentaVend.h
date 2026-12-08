@@ -20,6 +20,7 @@ protected:
 	
 public:
 	HijaMenuVentaVend(Sistema *sistema, int idCliente);
+	void ActualizarResumenTicket();
 	~HijaMenuVentaVend();
 	
 };

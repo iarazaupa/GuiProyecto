@@ -3,9 +3,14 @@
 #include "HijaAdministradorContrasenia.h"
 #include "HijaMenuAdmin.h"
 #include "Sistema.h"
+#include "EstilosUI.h"
 
 HijaPrincipal::HijaPrincipal(Sistema *sistema) : BasePrincipal(nullptr), m_sistema(sistema){
-	
+	EstilosUI::AplicarTemaVentana(this);
+	EstilosUI::EstilizarTitulo(m_staticText2);
+	EstilosUI::EstilizarBotonPrimario(m_venta, 150);
+	EstilosUI::EstilizarBotonSecundario(m_admin, 150);
+	Layout();
 }
 
 HijaPrincipal::~HijaPrincipal() {
