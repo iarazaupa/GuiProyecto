@@ -19,6 +19,18 @@ HijaAdministradorContrasenia::~HijaAdministradorContrasenia() {
 }
 
 void HijaAdministradorContrasenia::ConstruirControles() {
+	// Desacoplar los controles heredados de los sizers base antes de reubicarlos
+	if (m_staticText74->GetContainingSizer()) {
+		m_staticText74->GetContainingSizer()->Detach(m_staticText74);
+	}
+	if (m_textIngreseContraseniaAdmin->GetContainingSizer()) {
+		m_textIngreseContraseniaAdmin->GetContainingSizer()->Detach(m_textIngreseContraseniaAdmin);
+	}
+	if (m_botonIngresarAdmin->GetContainingSizer()) {
+		m_botonIngresarAdmin->GetContainingSizer()->Detach(m_botonIngresarAdmin);
+	}
+	this->SetSizer(nullptr, true);
+
 	EstilosUI::AplicarTemaVentana(this);
 	EstilosUI::EstilizarSubtitulo(m_staticText74);
 	EstilosUI::EstilizarBotonPrimario(m_botonIngresarAdmin, 140);

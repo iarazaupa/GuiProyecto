@@ -53,7 +53,7 @@ path=HijaVentaConfirmadaVend.cpp
 cursor=7:20
 [source]
 path=HijaAdministradorContrasenia.cpp
-cursor=207:44
+cursor=210:22
 open=true
 [source]
 path=HijaMenuAdmin.cpp
