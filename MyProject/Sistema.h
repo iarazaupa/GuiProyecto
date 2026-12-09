@@ -34,7 +34,13 @@ private:
 public:
 	Sistema();
 	
-	bool verificarPassword(string& password);
+	bool existePasswordAdmin();
+	bool crearPasswordAdmin(const string& password, int pregunta1, const string& respuesta1, int pregunta2, const string& respuesta2);
+	bool verificarPassword(const string& password);
+	bool obtenerPreguntasConfiguradas(int& pregunta1, int& pregunta2);
+	bool verificarRespuestasSeguridad(const string& respuesta1, const string& respuesta2);
+	bool actualizarPasswordAdmin(const string& nuevaPassword);
+	static vector<string> ObtenerPreguntasSeguridad();
 	
 	///Haciendo los metodos del menu normal///
 	bool agregarCliente(int id, string nombre, string email, string telefono);
@@ -43,19 +49,19 @@ public:
 	bool ListarProductos(vector<Producto> &productos);
 	
 	
-	// Obtener categorÌas disponibles
+	// Obtener categor√≠as disponibles
 	vector<string> ObtenerCategorias();
-	// Validar la opciÛn elegida y devolver la categorÌa correspondiente
+	// Validar la opci√≥n elegida y devolver la categor√≠a correspondiente
 	bool ObtenerCategoriaSeleccionada(const vector<string>& categorias, int opcion, string& categoria);
-	// Obtener productos de una categorÌa
+	// Obtener productos de una categor√≠a
 	vector<Producto*> ObtenerProductosPorCategoria(string categoria);
 	// Buscar producto por ID
 	Producto* BuscarProducto(int idProducto);
-	// Verificar si el producto encontrado pertenece a la categorÌa elegida
+	// Verificar si el producto encontrado pertenece a la categor√≠a elegida
 	bool ProductoPerteneceCategoria(Producto* producto,string categoria);
-	// Verificar si la cantidad ingresada es v·lida
+	// Verificar si la cantidad ingresada es v√°lida
 	bool CantidadValida(int cantidad);
-	// Obtener cantidad de ese producto que ya est· dentro de la venta
+	// Obtener cantidad de ese producto que ya est√° dentro de la venta
 	int ObtenerCantidadProductoEnVenta(Venta& venta,int idProducto);
 	// Verificar que haya stock suficiente
 	bool HayStockDisponible(Venta& venta,Producto* producto,int cantidad);
@@ -94,7 +100,6 @@ public:
 	//Ver Stock Bajo
 	vector<Producto> StockBajo();
 	
-	
 	///eliminar categoria
 	//devuelve cant de productos afectados
 	int EliminarCategoria(string categoria);
@@ -103,12 +108,6 @@ public:
 	///editar productos Admin
 	bool BuscarProducto(int id, Producto &producto);
 	bool EditarProducto(Producto &producto);
-	
-	
-	///Menus anteriores
-	void menuNormal();
-	
-	void menuAdmin();
 };
 
 #endif
