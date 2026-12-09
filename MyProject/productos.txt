@@ -1,3 +1,0 @@
-1;Calabazin;calabaza;500;0
-2;camionero;;11000;0
-134;Mate de alg;Mate Algarrobo;9000;1

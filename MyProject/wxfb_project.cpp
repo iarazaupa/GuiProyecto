@@ -1842,7 +1842,7 @@ BaseAggProductoAdmin::BaseAggProductoAdmin( wxWindow* parent, wxWindowID id, con
 	wxBoxSizer* bSizer17;
 	bSizer17 = new wxBoxSizer( wxHORIZONTAL );
 
-	m_staticText5 = new wxStaticText( this, wxID_ANY, wxT("ID Producto:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText5 = new wxStaticText( this, wxID_ANY, wxT("ID/SKU Producto:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_staticText5->Wrap( -1 );
 	m_staticText5->SetMinSize( wxSize( 105,-1 ) );
 
