@@ -47,7 +47,7 @@ path=HijaMenuVentaVend.cpp
 cursor=10:0
 [source]
 path=HijaMVAggProductoVend.cpp
-cursor=178:8
+cursor=179:5
 open=true
 [source]
 path=HijaVentaConfirmadaVend.cpp

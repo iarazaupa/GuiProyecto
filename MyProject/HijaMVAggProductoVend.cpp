@@ -15,6 +15,7 @@ HijaMVAggProductoVend::HijaMVAggProductoVend(wxWindow *parent, Sistema *sistema,
 	EstilosUI::EstilizarCampo(m_CantidadVend, "Ej: 1");
 	EstilosUI::EstilizarTabla(m_TablaAggProductoVend, true);
 	EstilosUI::EstilizarBotonPrimario(m_BotonAggProductoVend, 150);
+	EstilosUI::EstilizarBotonSutil(m_BotonVolverVend, 110);
 
 	CargarGrillaProductos();
 	
