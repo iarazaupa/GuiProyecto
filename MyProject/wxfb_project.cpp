@@ -744,6 +744,15 @@ BaseMVAggProductoVend::BaseMVAggProductoVend( wxWindow* parent, wxWindowID id, c
 
 	bSizer31->Add( bSizer40, 0, wxALIGN_CENTER_HORIZONTAL|wxBOTTOM, 16 );
 
+	wxBoxSizer* bSizer401;
+	bSizer401 = new wxBoxSizer( wxHORIZONTAL );
+
+	m_BotonVolverVend = new wxButton( this, wxID_ANY, wxT("Volver"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer401->Add( m_BotonVolverVend, 0, wxALL, 5 );
+
+
+	bSizer31->Add( bSizer401, 0, wxEXPAND, 5 );
+
 
 	this->SetSizer( bSizer31 );
 	this->Layout();
@@ -754,6 +763,7 @@ BaseMVAggProductoVend::BaseMVAggProductoVend( wxWindow* parent, wxWindowID id, c
 	m_categoria->Connect( wxEVT_COMMAND_COMBOBOX_SELECTED, wxCommandEventHandler( BaseMVAggProductoVend::BuscarPorCategoria ), NULL, this );
 	m_TablaAggProductoVend->Connect( wxEVT_GRID_SELECT_CELL, wxGridEventHandler( BaseMVAggProductoVend::ClickEnCelda ), NULL, this );
 	m_BotonAggProductoVend->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMVAggProductoVend::ClickBotonAggProducto ), NULL, this );
+	m_BotonVolverVend->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMVAggProductoVend::ClickBotonVolverVend ), NULL, this );
 }
 
 BaseMVAggProductoVend::~BaseMVAggProductoVend()
@@ -762,6 +772,7 @@ BaseMVAggProductoVend::~BaseMVAggProductoVend()
 	m_categoria->Disconnect( wxEVT_COMMAND_COMBOBOX_SELECTED, wxCommandEventHandler( BaseMVAggProductoVend::BuscarPorCategoria ), NULL, this );
 	m_TablaAggProductoVend->Disconnect( wxEVT_GRID_SELECT_CELL, wxGridEventHandler( BaseMVAggProductoVend::ClickEnCelda ), NULL, this );
 	m_BotonAggProductoVend->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMVAggProductoVend::ClickBotonAggProducto ), NULL, this );
+	m_BotonVolverVend->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( BaseMVAggProductoVend::ClickBotonVolverVend ), NULL, this );
 
 }
 

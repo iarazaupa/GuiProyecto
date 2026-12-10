@@ -13,6 +13,7 @@ private:
 	int m_cantidadCompra;
 	int m_idObservadorCategorias = -1;
 protected:
+	void ClickBotonVolverVend( wxCommandEvent& event )  override;
 	void BuscarPorCategoria( wxCommandEvent& event )  override;
 	void ClickEnCelda( wxGridEvent& event )  override;
 	void ClickBotonAggProducto( wxCommandEvent& event )  override;

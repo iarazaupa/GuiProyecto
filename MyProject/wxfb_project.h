@@ -225,11 +225,13 @@ class BaseMVAggProductoVend : public wxFrame
 		wxTextCtrl* m_CantidadVend;
 		wxGrid* m_TablaAggProductoVend;
 		wxButton* m_BotonAggProductoVend;
+		wxButton* m_BotonVolverVend;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void BuscarPorCategoria( wxCommandEvent& event ) { event.Skip(); }
 		virtual void ClickEnCelda( wxGridEvent& event ) { event.Skip(); }
 		virtual void ClickBotonAggProducto( wxCommandEvent& event ) { event.Skip(); }
+		virtual void ClickBotonVolverVend( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
