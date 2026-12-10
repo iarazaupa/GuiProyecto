@@ -1,8 +1,67 @@
 #include "EstilosUI.h"
+#include <unordered_map>
+#include <wx/weakref.h>
 
 namespace EstilosUI {
 
 namespace {
+
+std::unordered_map<wxGrid*, std::vector<int>>& AnchosBaseTablas() {
+	static std::unordered_map<wxGrid*, std::vector<int>> anchos;
+	return anchos;
+}
+
+bool ExpandirColumnasAlAncho(wxGrid* grid) {
+	if (!grid || grid->IsBeingDeleted()) return false;
+	const int cols = grid->GetNumberCols();
+	if (cols <= 0) return false;
+
+	int anchoDisponible = grid->GetGridWindow()
+		? grid->GetGridWindow()->GetClientSize().GetWidth()
+		: 0;
+	if (anchoDisponible <= 0) {
+		anchoDisponible = grid->GetClientSize().GetWidth() - grid->GetRowLabelSize();
+	}
+	if (anchoDisponible <= 0) return false;
+
+	auto& mapa = AnchosBaseTablas();
+	auto it = mapa.find(grid);
+	if (it == mapa.end() || static_cast<int>(it->second.size()) != cols) {
+		return false;
+	}
+
+	const std::vector<int>& base = it->second;
+	int sumaBase = 0;
+	for (int w : base) {
+		sumaBase += w;
+	}
+	if (sumaBase <= 0) return false;
+
+	bool cambio = false;
+	if (anchoDisponible > sumaBase) {
+		const int extra = anchoDisponible - sumaBase;
+		int asignado = 0;
+		for (int c = 0; c < cols; ++c) {
+			const int delta = (c == cols - 1)
+				? (extra - asignado)
+				: (extra * base[c]) / sumaBase;
+			asignado += delta;
+			const int nuevoAncho = base[c] + delta;
+			if (grid->GetColSize(c) != nuevoAncho) {
+				grid->SetColSize(c, nuevoAncho);
+				cambio = true;
+			}
+		}
+	} else {
+		for (int c = 0; c < cols; ++c) {
+			if (grid->GetColSize(c) != base[c]) {
+				grid->SetColSize(c, base[c]);
+				cambio = true;
+			}
+		}
+	}
+	return cambio;
+}
 
 void ConfigurarBotonPlano(wxButton* btn,
                           const wxColour& bgNormal,
@@ -204,11 +263,43 @@ void AjustarTabla(wxGrid* grid,
 	}
 
 	grid->AutoSizeColumns(false);
+	std::vector<int> anchosBase(cols, 68);
 	for (int c = 0; c < cols; ++c) {
 		int w = grid->GetColSize(c);
 		if (w < 68) w = 68;
-		grid->SetColSize(c, w + 22);
+		anchosBase[c] = w + 22;
+		grid->SetColSize(c, anchosBase[c]);
 	}
+
+	auto& mapa = AnchosBaseTablas();
+	const bool primeraVez = (mapa.find(grid) == mapa.end());
+	mapa[grid] = anchosBase;
+
+	wxWeakRef<wxGrid> weakGrid(grid);
+	if (primeraVez) {
+		grid->Bind(wxEVT_SIZE, [weakGrid](wxSizeEvent& event) {
+			event.Skip();
+			if (!weakGrid) return;
+			weakGrid->CallAfter([weakGrid]() {
+				if (weakGrid && ExpandirColumnasAlAncho(weakGrid.get())) {
+					weakGrid->ForceRefresh();
+				}
+			});
+		});
+		grid->Bind(wxEVT_DESTROY, [grid](wxWindowDestroyEvent& event) {
+			if (event.GetEventObject() == grid) {
+				AnchosBaseTablas().erase(grid);
+			}
+			event.Skip();
+		});
+	}
+
+	ExpandirColumnasAlAncho(grid);
+	grid->CallAfter([weakGrid]() {
+		if (weakGrid && ExpandirColumnasAlAncho(weakGrid.get())) {
+			weakGrid->ForceRefresh();
+		}
+	});
 	grid->ForceRefresh();
 }
 

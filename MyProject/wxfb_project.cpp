@@ -156,9 +156,9 @@ BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, c
 	m_TablaClientesVend->SetMargins( 0, 0 );
 
 	// Columns
-	m_TablaClientesVend->SetColSize( 0, 120 );
-	m_TablaClientesVend->SetColSize( 1, 167 );
-	m_TablaClientesVend->SetColSize( 2, 109 );
+	m_TablaClientesVend->SetColSize( 0, 155 );
+	m_TablaClientesVend->SetColSize( 1, 358 );
+	m_TablaClientesVend->SetColSize( 2, 379 );
 	m_TablaClientesVend->EnableDragColMove( false );
 	m_TablaClientesVend->EnableDragColSize( true );
 	m_TablaClientesVend->SetColLabelValue( 0, wxT("DNI") );
@@ -167,6 +167,7 @@ BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, c
 	m_TablaClientesVend->SetColLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Rows
+	m_TablaClientesVend->AutoSizeRows();
 	m_TablaClientesVend->EnableDragRowSize( true );
 	m_TablaClientesVend->SetRowLabelSize( 0 );
 	m_TablaClientesVend->SetRowLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
