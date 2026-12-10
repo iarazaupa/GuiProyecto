@@ -21,21 +21,51 @@ HijaAggProductoAdmin::HijaAggProductoAdmin(wxWindow *parent, Sistema *sistema)
 	EstilosUI::EstilizarBotonSutil(m_buttonVolver, 110);
 
 	Bind(wxEVT_CLOSE_WINDOW, &HijaAggProductoAdmin::AlCerrar, this);
-	vector<string> categorias = m_sistema->ObtenerCategorias();
-	
-	for(int i=0;i<categorias.size();i++) { 
-		m_BoxCategorias->Append(categorias[i]);
-	}
+	m_BoxCategorias->Clear();
+	m_BoxCategorias->SetValue("");
+	CargarCategorias();
+	m_idObservadorCategorias = m_sistema->SuscribirCambioCategorias([this]() {
+		CargarCategorias();
+	});
 	Layout();
 }
 
+void HijaAggProductoAdmin::CargarCategorias() {
+	wxString valorActual = m_BoxCategorias->GetValue();
+	m_BoxCategorias->Clear();
+
+	vector<string> categorias = m_sistema->ObtenerCategorias();
+	for (size_t i = 0; i < categorias.size(); i++) {
+		m_BoxCategorias->Append(categorias[i]);
+	}
+
+	if (!valorActual.IsEmpty()) {
+		int indice = m_BoxCategorias->FindString(valorActual);
+		if (indice != wxNOT_FOUND) {
+			m_BoxCategorias->SetSelection(indice);
+		} else {
+			m_BoxCategorias->SetValue(valorActual);
+		}
+	}
+}
+
 HijaAggProductoAdmin::~HijaAggProductoAdmin() {
-	
+	if (m_sistema != nullptr && m_idObservadorCategorias != -1) {
+		m_sistema->DesuscribirCambioCategorias(m_idObservadorCategorias);
+		m_idObservadorCategorias = -1;
+	}
 }
 
 void HijaAggProductoAdmin::ClickBotonAgg( wxCommandEvent& event )  {
 	
-	string categ = m_BoxCategorias->GetStringSelection().ToStdString();
+	wxString categWx = m_BoxCategorias->GetValue();
+	categWx.Trim(true).Trim(false);
+	string categ = categWx.ToStdString();
+	
+	if (categ.empty()) {
+		wxMessageBox("Seleccione o ingrese una categoria valida");
+		return;
+	}
 	
 	string nombre = m_TextNombreAdmin->GetValue().ToStdString();
 	long id;
@@ -60,6 +90,13 @@ void HijaAggProductoAdmin::ClickBotonAgg( wxCommandEvent& event )  {
 		wxMessageBox("No se pudo agregar el producto");
 		return;
 	}
+	
+	m_TextIDProducAdmin->Clear();
+	m_TextNombreAdmin->Clear();
+	m_TextoPrecioAdmin->Clear();
+	m_TextStockAdmin->Clear();
+	m_BoxCategorias->SetSelection(wxNOT_FOUND);
+	m_BoxCategorias->SetValue("");
 	
 	wxMessageBox("Producto agregado correctamente");
 }

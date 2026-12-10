@@ -2,6 +2,8 @@
 #define SISTEMA_H
 
 #include <string>
+#include <vector>
+#include <functional>
 #include "Cliente.h"
 #include "Producto.h"
 #include "Venta.h"
@@ -21,6 +23,13 @@ private:
 	
 
 	vector<Producto> m_listaProductos;
+	struct ObservadorCategorias {
+		int id;
+		function<void()> callback;
+	};
+	vector<ObservadorCategorias> m_observadoresCategorias;
+	int m_siguienteIdObservador = 1;
+	void NotificarCambioCategorias();
 	// metodos internos
 	//int login();
 	///PROPIEDADES DEL LOGIN///
@@ -51,6 +60,9 @@ public:
 	
 	// Obtener categorías disponibles
 	vector<string> ObtenerCategorias();
+	// Suscripción para refrescar vistas cuando cambian productos o categorías
+	int SuscribirCambioCategorias(const function<void()>& callback);
+	void DesuscribirCambioCategorias(int idObservador);
 	// Validar la opción elegida y devolver la categoría correspondiente
 	bool ObtenerCategoriaSeleccionada(const vector<string>& categorias, int opcion, string& categoria);
 	// Obtener productos de una categoría

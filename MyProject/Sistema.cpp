@@ -223,6 +223,32 @@ vector<string> Sistema::ObtenerCategorias()
 	return m_gestorProducto.CargarCategorias();
 }
 
+int Sistema::SuscribirCambioCategorias(const function<void()>& callback) {
+	if (!callback) return -1;
+	int id = m_siguienteIdObservador++;
+	m_observadoresCategorias.push_back({id, callback});
+	return id;
+}
+
+void Sistema::DesuscribirCambioCategorias(int idObservador) {
+	for (size_t i = 0; i < m_observadoresCategorias.size(); i++) {
+		if (m_observadoresCategorias[i].id == idObservador) {
+			m_observadoresCategorias.erase(m_observadoresCategorias.begin() + i);
+			return;
+		}
+	}
+}
+
+void Sistema::NotificarCambioCategorias() {
+	// Copiamos la lista por si un observador se desuscribe durante la notificación
+	vector<ObservadorCategorias> copia = m_observadoresCategorias;
+	for (size_t i = 0; i < copia.size(); i++) {
+		if (copia[i].callback) {
+			copia[i].callback();
+		}
+	}
+}
+
 bool Sistema::ObtenerCategoriaSeleccionada (const vector<string> & categorias, int opcion, string & categoria) {
 	if(opcion < 1 || opcion > categorias.size())
 	{
@@ -377,7 +403,12 @@ bool Sistema::AgregarProductoAdmin(int id, int stock, string nombre, string cate
 	
 	Producto p(id,nombre,categoria,precio,stock);
 	
-	return p.GuardarEnArchivo();
+	if (p.GuardarEnArchivo()) {
+		ActualizarProductos();
+		NotificarCambioCategorias();
+		return true;
+	}
+	return false;
 }
 
 //Quitar Producto
@@ -385,6 +416,8 @@ bool Sistema::QuitarProductoAdmin(int idProducto) {
 	m_stock.CargarStock();
 	if (m_stock.EliminarProducto(idProducto)) {
 		m_stock.GuardarStock();
+		ActualizarProductos();
+		NotificarCambioCategorias();
 		return true;
 	} else {
 		return false;
@@ -441,8 +474,11 @@ int Sistema::EliminarCategoria (string categoria) {
 	
 	int cantidad = stock.EliminarCategoria(categoria);
 	
-	if(cantidad > 0)
+	if(cantidad > 0) {
 		stock.GuardarStock();
+		ActualizarProductos();
+		NotificarCambioCategorias();
+	}
 	
 	return cantidad;
 }
@@ -454,6 +490,11 @@ bool Sistema::BuscarProducto (int id, Producto & producto) {
 }
 
 bool Sistema::EditarProducto (Producto & producto) {
-	return m_gestorProducto.EditarProducto(producto);
+	if (m_gestorProducto.EditarProducto(producto)) {
+		ActualizarProductos();
+		NotificarCambioCategorias();
+		return true;
+	}
+	return false;
 }
 

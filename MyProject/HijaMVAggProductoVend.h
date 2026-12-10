@@ -11,6 +11,7 @@ private:
 	Venta *m_venta;
 	Producto* m_producto;
 	int m_cantidadCompra;
+	int m_idObservadorCategorias = -1;
 protected:
 	void BuscarPorCategoria( wxCommandEvent& event )  override;
 	void ClickEnCelda( wxGridEvent& event )  override;
@@ -18,6 +19,7 @@ protected:
 	
 public:
 	HijaMVAggProductoVend(wxWindow *parent, Sistema *sistema, Venta *venta);
+	void CargarCategorias();
 	void CargarGrillaProductos();
 	~HijaMVAggProductoVend();
 };

@@ -141,10 +141,14 @@ vector<string> Producto::CargarCategorias() {
 	vector<string> categorias;
 	
 	ifstream archivo("productos.txt");
+	if (!archivo.is_open()) {
+		return categorias;
+	}
 	
 	string linea;
 	
 	while (getline(archivo, linea)) {
+		if (linea.empty()) continue;
 		
 		stringstream ss(linea);
 		
@@ -156,9 +160,15 @@ vector<string> Producto::CargarCategorias() {
 		getline(ss, precio, ';');
 		getline(ss, stock, ';');
 		
+		// Recortar espacios y saltos de línea (\r) en los extremos
+		size_t inicio = categoria.find_first_not_of(" \t\r\n");
+		if (inicio == string::npos) continue;
+		size_t fin = categoria.find_last_not_of(" \t\r\n");
+		categoria = categoria.substr(inicio, fin - inicio + 1);
+		
 		bool existe = false;
 		
-		for (int i = 0; i < categorias.size(); i++) {
+		for (size_t i = 0; i < categorias.size(); i++) {
 			if (categorias[i] == categoria) {
 				existe = true;
 				break;

@@ -18,19 +18,44 @@ HijaMVAggProductoVend::HijaMVAggProductoVend(wxWindow *parent, Sistema *sistema,
 
 	CargarGrillaProductos();
 	
+	m_categoria->SetValue("");
+	CargarCategorias();
+	m_idObservadorCategorias = m_sistema->SuscribirCambioCategorias([this]() {
+		CargarCategorias();
+		CargarGrillaProductos();
+	});
+	Layout();
+}
+
+void HijaMVAggProductoVend::CargarCategorias()
+{
+	wxString seleccionActual = m_categoria->GetValue();
+	m_categoria->Clear();
+	
 	vector<string> categorias = m_sistema->ObtenerCategorias();
-	for (int i = 0; i < categorias.size(); i++) {
+	for (size_t i = 0; i < categorias.size(); i++) {
 		m_categoria->Append(categorias[i]);
 	}
 	
-	if (m_categoria->GetCount() > 0) {
-		m_categoria->SetSelection(0);
+	int indice = wxNOT_FOUND;
+	if (!seleccionActual.IsEmpty()) {
+		indice = m_categoria->FindString(seleccionActual);
 	}
-	Layout();
+	if (indice != wxNOT_FOUND) {
+		m_categoria->SetSelection(indice);
+	} else if (m_categoria->GetCount() > 0) {
+		m_categoria->SetSelection(0);
+	} else {
+		m_categoria->SetValue("");
+	}
 }
 
 HijaMVAggProductoVend::~HijaMVAggProductoVend()
 {
+	if (m_sistema != nullptr && m_idObservadorCategorias != -1) {
+		m_sistema->DesuscribirCambioCategorias(m_idObservadorCategorias);
+		m_idObservadorCategorias = -1;
+	}
 }
 
 

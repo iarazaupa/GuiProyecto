@@ -8,6 +8,7 @@ class HijaAggProductoAdmin : public BaseAggProductoAdmin {
 private:
 	Sistema *m_sistema;
 	wxWindow *m_padre;
+	int m_idObservadorCategorias = -1;
 protected:
 	void ClickVovler( wxCommandEvent& event )  override;
 	void ClickBotonAgg( wxCommandEvent& event )  override;
@@ -15,6 +16,7 @@ protected:
 	
 public:
 	HijaAggProductoAdmin(wxWindow *parent,Sistema *sistema);
+	void CargarCategorias();
 	~HijaAggProductoAdmin();
 };
 

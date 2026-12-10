@@ -10,6 +10,7 @@ private:
 	wxWindow *m_padre;
 	
 	int m_idProductoSeleccionado = -1;
+	int m_idObservadorCategorias = -1;
 protected:
 	void ClickBotonVolver( wxCommandEvent& event )  override;
 	void AlCerrar(wxCloseEvent& event);

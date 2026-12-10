@@ -42,16 +42,23 @@ void HijaEditarProducto::CargarTabla()
 
 void HijaEditarProducto::CargarCategorias()
 {
+	wxString valorActual = m_BoxCategoriaAdmin->GetValue();
 	m_BoxCategoriaAdmin->Clear();
 	
 	vector<string> categorias = m_sistema->ObtenerCategorias();
 	
-	cout << "Cantidad categorias: " << categorias.size() << endl;
-	
-	for (string categoria : categorias)
+	for (const string& categoria : categorias)
 	{
-		cout << "Cargando categoria: " << categoria << endl;
 		m_BoxCategoriaAdmin->Append(categoria);
+	}
+	
+	if (!valorActual.IsEmpty())
+	{
+		int indice = m_BoxCategoriaAdmin->FindString(valorActual);
+		if (indice != wxNOT_FOUND)
+			m_BoxCategoriaAdmin->SetSelection(indice);
+		else
+			m_BoxCategoriaAdmin->SetValue(valorActual);
 	}
 }
 
@@ -72,8 +79,13 @@ HijaEditarProducto::HijaEditarProducto(wxWindow *parent,Sistema *sistema): BaseE
 	EstilosUI::EstilizarBotonSutil(m_BotonVolver, 110);
 
 	Bind(wxEVT_CLOSE_WINDOW, &HijaEditarProducto::AlCerrar, this);
+	m_BoxCategoriaAdmin->SetValue("");
 	CargarCategorias();
 	CargarTabla();
+	m_idObservadorCategorias = m_sistema->SuscribirCambioCategorias([this]() {
+		CargarCategorias();
+		CargarTabla();
+	});
 	Layout();
 }
 
@@ -84,7 +96,10 @@ void HijaEditarProducto::AlCerrar(wxCloseEvent& event)
 }
 
 HijaEditarProducto::~HijaEditarProducto() {
-	
+	if (m_sistema != nullptr && m_idObservadorCategorias != -1) {
+		m_sistema->DesuscribirCambioCategorias(m_idObservadorCategorias);
+		m_idObservadorCategorias = -1;
+	}
 }
 
 void HijaEditarProducto::ClickEnFila(wxGridEvent& event)
@@ -150,9 +165,16 @@ void HijaEditarProducto::ClickEnFila(wxGridEvent& event)
 void HijaEditarProducto::ClickBotonGuardar(wxCommandEvent& event)
 {
 	string nombre = m_TextNomAdmin->GetValue().ToStdString();
-	string categoria = m_BoxCategoriaAdmin->GetValue().ToStdString();
+	wxString categoriaWx = m_BoxCategoriaAdmin->GetValue();
+	categoriaWx.Trim(true).Trim(false);
+	string categoria = categoriaWx.ToStdString();
 	double precio = wxAtof(m_TextPrecioAdmin->GetValue());
 	int stock = wxAtoi(m_TextStockAdmin->GetValue());
+	
+	if (categoria.empty()) {
+		wxMessageBox("Seleccione o ingrese una categoria valida.");
+		return;
+	}
 	
 	Producto producto(
 					  m_idProductoSeleccionado,
@@ -166,12 +188,11 @@ void HijaEditarProducto::ClickBotonGuardar(wxCommandEvent& event)
 	{
 		wxMessageBox("Producto editado correctamente.");
 		
-		CargarTabla();
-		
 		m_TextNomAdmin->Clear();
 		m_TextPrecioAdmin->Clear();
 		m_TextStockAdmin->Clear();
 		m_BoxCategoriaAdmin->SetSelection(wxNOT_FOUND);
+		m_BoxCategoriaAdmin->SetValue("");
 		
 		m_idProductoSeleccionado = -1;
 	}
