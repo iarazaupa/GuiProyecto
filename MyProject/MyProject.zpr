@@ -86,7 +86,7 @@ path=HijaAggClienteAdmin.cpp
 cursor=52:0
 [source]
 path=HijaListClienteAdmin.cpp
-cursor=23:2
+cursor=28:37
 open=true
 [source]
 path=HijaAggProductoAdmin.cpp

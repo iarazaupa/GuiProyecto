@@ -343,32 +343,6 @@ class BaseVentaConfirmadaVend : public wxDialog
 };
 
 ///////////////////////////////////////////////////////////////////////////////
-/// Class BaseBuscarClienteResult
-///////////////////////////////////////////////////////////////////////////////
-class BaseBuscarClienteResult : public wxDialog
-{
-	private:
-
-	protected:
-		wxStaticText* m_staticText88;
-		wxStaticText* m_staticText89;
-		wxStaticText* m_TextDniCliente;
-		wxStaticText* m_staticText90;
-		wxStaticText* m_textNombreCliente;
-		wxStaticText* m_staticText91;
-		wxStaticText* m_textEmailCliente;
-		wxStaticText* m_staticText92;
-		wxStaticText* m_textTelefonoCliente;
-
-	public:
-
-		BaseBuscarClienteResult( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Detalle del Cliente"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 380,320 ), long style = wxDEFAULT_DIALOG_STYLE );
-
-		~BaseBuscarClienteResult();
-
-};
-
-///////////////////////////////////////////////////////////////////////////////
 /// Class BaseModificarCliente
 ///////////////////////////////////////////////////////////////////////////////
 class BaseModificarCliente : public wxFrame
