@@ -16,14 +16,9 @@ void HijaEditarProducto::CargarTabla()
 	// Agrego las filas necesarias
 	m_TablaAggProductoAdmin->AppendRows(productos.size());
 	
-	cout << "Filas: " << m_TablaAggProductoAdmin->GetNumberRows() << endl;
-	cout << "Columnas: " << m_TablaAggProductoAdmin->GetNumberCols() << endl;
-	cout << "Productos: " << productos.size() << endl;
-	
 	// Cargo los datos
 	for (size_t i = 0; i < productos.size(); i++)
 	{
-		cout << "Fila: " << i << endl;
 		m_TablaAggProductoAdmin->SetCellValue(i, 0, wxString::Format("%d", productos[i].GetID()));
 		m_TablaAggProductoAdmin->SetCellValue(i, 1, wxString(productos[i].GetNombre()));
 		
@@ -120,10 +115,6 @@ void HijaEditarProducto::ClickEnFila(wxGridEvent& event)
 	if (m_TablaAggProductoAdmin->GetNumberCols() > 2)
 	{
 		wxString categoria = m_TablaAggProductoAdmin->GetCellValue(fila, 2);
-		
-		cout << "Categoria seleccionada: " 
-			<< categoria.ToStdString() 
-			<< endl;
 		
 		int indice = m_BoxCategoriaAdmin->FindString(categoria);
 		

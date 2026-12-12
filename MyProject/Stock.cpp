@@ -1,7 +1,5 @@
 #include "Stock.h"
-#include <iostream>
 #include <fstream>
-#include <sstream>
 
 using namespace std;
 
@@ -43,23 +41,6 @@ Producto* Stock::BuscarProducto(int ID) {
 	}
 	
 	return NULL;
-}
-
-// muestra todo el stock
-string Stock::MostrarStock() {
-	
-	stringstream comprobante;
-	
-	for (int i = 0; i < productos.size(); i++) {
-		comprobante << "id: " << productos[i].GetID() << endl;
-		comprobante << "nombre: " << productos[i].GetNombre() << endl;
-		comprobante << "categoria: " << productos[i].GetCategoria() << endl;
-		comprobante << "precio: " << productos[i].GetPrecio() << endl;
-		comprobante << "stock: " << productos[i].GetStock() << endl;
-		comprobante << endl;
-	}
-	
-	return comprobante.str();
 }
 
 // verifico si hay stock suficiente

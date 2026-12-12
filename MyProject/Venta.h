@@ -17,7 +17,6 @@ private:
 	vector<DetalleVenta> detalles;   
 	double m_total;                     
 	string m_fecha;                     
-	string m_archivoVentas;
 	vector<string> m_nombresProductos;
 	vector<int> m_cantidadesProductos;
 	
@@ -42,9 +41,6 @@ public:
 	vector<int> GetCantidadesProductos();
 	void GuardarEnArchivos();
 	vector<Venta> CargarVentas();
-	
-
-	string MostrarTicket();
 };
 
 #endif

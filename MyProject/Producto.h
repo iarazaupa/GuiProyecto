@@ -12,7 +12,6 @@ private:
 	string m_nombre;
 	double m_precio;
 	int m_stock;
-	string m_archivoProducto;
 	string m_categoria;
 
 public:
@@ -34,7 +33,6 @@ public:
 	bool DisminuirStock(int cantidad);
 	bool HayStock(int cantidad);
 	
-	string NombreArchivo();
 	string GetCategoria();
 	
 	///carga categoria
@@ -42,10 +40,8 @@ public:
 	
 	//Archivo
 	bool GuardarEnArchivo();
-	void GuardarDesdeArchivo();
 	void GuardarLista(vector<Producto>& productos);
 	vector <Producto> CargarLista();
-	Producto Mostrar();
 	
 	bool EditarProducto(Producto& productoEditado);
 	bool BuscarProducto(int id, Producto &productoEncontrado);

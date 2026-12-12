@@ -5,7 +5,6 @@
 #include <ctime>
 
 
-#include <iostream>
 using namespace std;
 
 // constructor
@@ -113,11 +112,7 @@ void Venta::ConfirmarVenta() {
 		int idProducto = detalles[i].GetProducto()->GetID();
 		int cantidad = detalles[i].GetCantidad();
 		
-		bool ok = stock.DisminuirStock(idProducto, cantidad);
-		
-		if (!ok) {
-			cout<< "ERROR: no se pudo descontar stock del producto ID "<< idProducto << endl;
-		}
+		stock.DisminuirStock(idProducto, cantidad);
 	}
 	
 	stock.GuardarStock();
@@ -205,27 +200,6 @@ void Venta::GuardarEnArchivos() {
 }
 
 
-// muestro el ticket de la venta
-string Venta::MostrarTicket() {
-	stringstream ticket;
-	
-	ticket << "venta id: " << m_ID << endl;
-	
-	if (m_cliente != NULL) {
-		ticket << "cliente: " << m_cliente->getNombre() << endl;
-	}
-	else {
-		ticket << "cliente: sin datos" << endl;
-	}
-	
-	for (int i = 0; i < detalles.size(); i++) {
-		ticket << detalles[i].Mostrar() << endl;
-	}
-	ticket << "Fecha: " << m_fecha << endl;
-	ticket << "total: $" << m_total << endl;
-	
-	return ticket.str();
-}
 
 
 

@@ -1,5 +1,4 @@
 #include "Sistema.h"
-#include <iostream>
 #include <vector>
 
 #include "Cliente.h"
@@ -11,7 +10,6 @@
 #include <fstream>
 #include <cstring>
 #include <cctype>
-#include <iomanip>
 using namespace std;
 
 namespace {
@@ -249,32 +247,6 @@ void Sistema::NotificarCambioCategorias() {
 	}
 }
 
-bool Sistema::ObtenerCategoriaSeleccionada (const vector<string> & categorias, int opcion, string & categoria) {
-	if(opcion < 1 || opcion > categorias.size())
-	{
-		return false;
-	}
-	
-	categoria = categorias[opcion - 1];
-	
-	return true;
-}
-
-vector<Producto*> Sistema::ObtenerProductosPorCategoria(string categoria) {
-	
-	vector<Producto*> productos;
-	
-	for (int i = 0; i < m_listaProductos.size(); i++) {
-		
-		if (m_listaProductos[i].GetCategoria() == categoria) {
-			
-			productos.push_back(&m_listaProductos[i]);
-		}
-	}
-	
-	return productos;
-}
-
 Producto* Sistema::BuscarProducto(int idProducto) {
 	
 	for (int i = 0; i < m_listaProductos.size(); i++) {
@@ -286,15 +258,6 @@ Producto* Sistema::BuscarProducto(int idProducto) {
 	}
 	
 	return NULL;
-}
-
-bool Sistema::ProductoPerteneceCategoria (Producto * producto, string categoria) {
-	if(producto == NULL)
-	{
-		return false;
-	}
-	
-	return producto->GetCategoria() == categoria;
 }
 
 bool Sistema::CantidadValida (int cantidad) {
@@ -357,15 +320,6 @@ bool Sistema::ConfirmarVenta (Venta & venta) {
 	venta.ConfirmarVenta();
 	
 	return true;
-}
-
-string Sistema::ObtenerTicket (Venta & venta) {
-	return venta.MostrarTicket();
-}
-
-double Sistema::ObtenerTotalVenta(Venta &venta) {
-	venta.CalcularTotal();
-	return venta.Gettotal();
 }
 
 ///Funcion Listar Clientes

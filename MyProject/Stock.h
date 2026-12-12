@@ -23,7 +23,6 @@ public:
 	Producto* BuscarProducto(int ID);
 	
 	//consulta
-	string MostrarStock();
 	bool HayStock(int IDproducto, int cantidad);
 	vector<Producto> VerificarStockBajo();
 	

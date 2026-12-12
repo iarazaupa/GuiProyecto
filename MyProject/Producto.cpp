@@ -1,7 +1,6 @@
 #include "Producto.h"
 #include <fstream>
 #include <sstream>
-#include <iostream>
 using namespace std;
 
 
@@ -71,14 +70,6 @@ bool Producto::GuardarEnArchivo() {
 	}
 }
 
-void Producto::GuardarDesdeArchivo () {
-	ifstream archivo("productos.txt");
-	if (archivo.is_open()) {
-		archivo >> m_ID >> m_nombre >> m_precio >> m_stock;
-		archivo.close();
-	}
-}
-
 void Producto::GuardarLista (vector<Producto> & productos) {
 	//nada todavia no se va a usar
 	ofstream archivo("productos.txt");
@@ -132,10 +123,6 @@ vector<Producto> Producto::CargarLista() {
 	return productos;
 }
 
-Producto Producto::Mostrar ( ) {
-	return *this;
-}
-
 vector<string> Producto::CargarCategorias() {
 	
 	vector<string> categorias;
@@ -183,10 +170,6 @@ vector<string> Producto::CargarCategorias() {
 	archivo.close();
 	
 	return categorias;
-}
-
-string Producto::NombreArchivo ( ) {
-	return m_archivoProducto;
 }
 
 void Producto::SetCategoria(string categoria) {
