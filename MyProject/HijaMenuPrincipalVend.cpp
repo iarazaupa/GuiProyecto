@@ -41,6 +41,7 @@ void HijaMenuPrincipalVend::CargarClientes() {
 			m_TablaClientesVend->SetCellValue(i, 0, wxString::Format("%d", clientes[i].GetID()));
 			m_TablaClientesVend->SetCellValue(i, 1, clientes[i].getNombre());
 			m_TablaClientesVend->SetCellValue(i, 2, clientes[i].getTelefono());
+			m_TablaClientesVend->SetCellValue(i, 3, clientes[i].getEmail());
 		}
 	}
 	EstilosUI::AjustarTabla(m_TablaClientesVend, {0});

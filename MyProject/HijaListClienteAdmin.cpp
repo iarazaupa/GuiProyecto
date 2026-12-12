@@ -28,6 +28,8 @@ HijaListClienteAdmin::HijaListClienteAdmin(wxWindow *parent, Sistema *sistema)
 		m_GridListClienteAdmin->SetCellValue(i, 0, wxString::Format("%d", c.GetID()));
 		m_GridListClienteAdmin->SetCellValue(i, 1, wxString(c.getNombre()));
 		m_GridListClienteAdmin->SetCellValue(i, 2, wxString(c.getTelefono()));
+		m_GridListClienteAdmin->SetCellValue(i, 3, wxString(c.getEmail()));
+		
 	}
 	EstilosUI::AjustarTabla(m_GridListClienteAdmin, {0});
 	Layout();

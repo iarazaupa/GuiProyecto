@@ -149,7 +149,7 @@ BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, c
 	m_TablaClientesVend = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
-	m_TablaClientesVend->CreateGrid( 0, 3 );
+	m_TablaClientesVend->CreateGrid( 0, 4 );
 	m_TablaClientesVend->EnableEditing( true );
 	m_TablaClientesVend->EnableGridLines( true );
 	m_TablaClientesVend->EnableDragGridSize( false );
@@ -164,6 +164,7 @@ BaseMenuPrincipalVend::BaseMenuPrincipalVend( wxWindow* parent, wxWindowID id, c
 	m_TablaClientesVend->SetColLabelValue( 0, wxT("DNI") );
 	m_TablaClientesVend->SetColLabelValue( 1, wxT("Nombre") );
 	m_TablaClientesVend->SetColLabelValue( 2, wxT("Telefono") );
+	m_TablaClientesVend->SetColLabelValue( 3, wxT("Email") );
 	m_TablaClientesVend->SetColLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Rows
@@ -2227,7 +2228,7 @@ BaseListClienteAdmin::BaseListClienteAdmin( wxWindow* parent, wxWindowID id, con
 	m_GridListClienteAdmin = new wxGrid( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE );
 
 	// Grid
-	m_GridListClienteAdmin->CreateGrid( 0, 3 );
+	m_GridListClienteAdmin->CreateGrid( 0, 4 );
 	m_GridListClienteAdmin->EnableEditing( true );
 	m_GridListClienteAdmin->EnableGridLines( true );
 	m_GridListClienteAdmin->EnableDragGridSize( false );
@@ -2239,6 +2240,7 @@ BaseListClienteAdmin::BaseListClienteAdmin( wxWindow* parent, wxWindowID id, con
 	m_GridListClienteAdmin->SetColLabelValue( 0, wxT("DNI") );
 	m_GridListClienteAdmin->SetColLabelValue( 1, wxT("NOMBRE") );
 	m_GridListClienteAdmin->SetColLabelValue( 2, wxT("TELEFONO") );
+	m_GridListClienteAdmin->SetColLabelValue( 3, wxT("EMAIL") );
 	m_GridListClienteAdmin->SetColLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 
 	// Rows

@@ -947,9 +947,9 @@
                 <property name="close_button">1</property>
                 <property name="col_label_horiz_alignment">wxALIGN_CENTER</property>
                 <property name="col_label_size"></property>
-                <property name="col_label_values">&quot;DNI&quot; &quot;Nombre&quot; &quot;Telefono&quot;</property>
+                <property name="col_label_values">&quot;DNI&quot; &quot;Nombre&quot; &quot;Telefono&quot; &quot;Email&quot;</property>
                 <property name="col_label_vert_alignment">wxALIGN_CENTER</property>
-                <property name="cols">3</property>
+                <property name="cols">4</property>
                 <property name="column_sizes">155,358,379</property>
                 <property name="context_help"></property>
                 <property name="context_menu">1</property>
@@ -3458,7 +3458,7 @@
         </object>
       </object>
     </object>
-    <object class="Frame" expanded="true">
+    <object class="Frame" expanded="false">
       <property name="aui_managed">0</property>
       <property name="aui_manager_style">wxAUI_MGR_DEFAULT</property>
       <property name="bg">wxSYS_COLOUR_WINDOW</property>
@@ -3487,7 +3487,7 @@
       <property name="window_name"></property>
       <property name="window_style">wxTAB_TRAVERSAL</property>
       <property name="xrc_skip_sizer">1</property>
-      <object class="wxBoxSizer" expanded="true">
+      <object class="wxBoxSizer" expanded="false">
         <property name="minimum_size"></property>
         <property name="name">bSizer31</property>
         <property name="orient">wxVERTICAL</property>
@@ -4093,7 +4093,7 @@
             </object>
           </object>
         </object>
-        <object class="sizeritem" expanded="true">
+        <object class="sizeritem" expanded="false">
           <property name="border">16</property>
           <property name="flag">wxALIGN_CENTER_HORIZONTAL|wxBOTTOM</property>
           <property name="proportion">0</property>
@@ -4179,20 +4179,20 @@
             </object>
           </object>
         </object>
-        <object class="sizeritem" expanded="true">
+        <object class="sizeritem" expanded="false">
           <property name="border">5</property>
           <property name="flag">wxEXPAND</property>
           <property name="proportion">0</property>
-          <object class="wxBoxSizer" expanded="true">
+          <object class="wxBoxSizer" expanded="false">
             <property name="minimum_size"></property>
             <property name="name">bSizer401</property>
             <property name="orient">wxHORIZONTAL</property>
             <property name="permission">none</property>
-            <object class="sizeritem" expanded="true">
+            <object class="sizeritem" expanded="false">
               <property name="border">5</property>
               <property name="flag">wxALL</property>
               <property name="proportion">0</property>
-              <object class="wxButton" expanded="true">
+              <object class="wxButton" expanded="false">
                 <property name="BottomDockable">1</property>
                 <property name="LeftDockable">1</property>
                 <property name="RightDockable">1</property>
@@ -12380,7 +12380,7 @@
         </object>
       </object>
     </object>
-    <object class="Frame" expanded="false">
+    <object class="Frame" expanded="true">
       <property name="aui_managed">0</property>
       <property name="aui_manager_style">wxAUI_MGR_DEFAULT</property>
       <property name="bg">wxSYS_COLOUR_WINDOW</property>
@@ -13114,9 +13114,9 @@
                 <property name="close_button">1</property>
                 <property name="col_label_horiz_alignment">wxALIGN_CENTER</property>
                 <property name="col_label_size"></property>
-                <property name="col_label_values">&quot;DNI&quot; &quot;NOMBRE&quot; &quot;TELEFONO&quot;</property>
+                <property name="col_label_values">&quot;DNI&quot; &quot;NOMBRE&quot; &quot;TELEFONO&quot; &quot;EMAIL&quot;</property>
                 <property name="col_label_vert_alignment">wxALIGN_CENTER</property>
-                <property name="cols">3</property>
+                <property name="cols">4</property>
                 <property name="column_sizes"></property>
                 <property name="context_help"></property>
                 <property name="context_menu">1</property>
