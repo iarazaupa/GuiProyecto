@@ -42,15 +42,9 @@ public:
 	bool GuardarEnArchivo();
 	void GuardarLista(vector<Producto>& productos);
 	vector <Producto> CargarLista();
-	
 	bool EditarProducto(Producto& productoEditado);
 	bool BuscarProducto(int id, Producto &productoEncontrado);
-	
-
-	
 	bool ExisteProducto(int id);
-	
-	
 };
 
 #endif
