@@ -12,8 +12,7 @@
 #include <cctype>
 using namespace std;
 
-namespace {
-//
+namespace { //todo lo que esta aca adentro son metodos de sistema.cpp, esto hace que ningun otro archivo pueda acceder a estos metodos
 struct ConfigAdmin {
 	char password[20];
 	int pregunta1;
@@ -39,35 +38,41 @@ string NormalizarRespuesta(const string& texto) {
 }
 
 void CopiarCadenaFija(char* destino, size_t tamDestino, const string& origen) {
-	memset(destino, 0, tamDestino);
-	strncpy(destino, origen.c_str(), tamDestino - 1);
-	destino[tamDestino - 1] = '\0';
+	memset(destino, 0, tamDestino); //funcion para esteblecer `limpiar` valores en la direccion de destino con el tamaño ya definido en `tamDestino`
+	strncpy(destino, origen.c_str(), tamDestino - 1);  //copia los caracteres desde origen hasta destino
+	destino[tamDestino - 1] = '\0'; //verifica que el ultimo caracter sea el fin de la cadena en c++
 }
 
-bool CargarConfigAdmin(ConfigAdmin& cfg) {
+bool CargarConfigAdmin(ConfigAdmin& cfg) { //carga la configuracion para el admin
 	ifstream archivo("config.dat", ios::binary);
 	if (!archivo.is_open()) {
 		return false;
 	}
-	memset(&cfg, 0, sizeof(cfg));
-	archivo.read(reinterpret_cast<char*>(&cfg), sizeof(cfg));
-	if (archivo.gcount() != sizeof(cfg)) {
+	
+	memset(&cfg, 0, sizeof(cfg));//limpia toda la estructura de configuracion y pone en 0 antes de leer
+	archivo.read(reinterpret_cast<char*>(&cfg), sizeof(cfg)); //lee
+	if (archivo.gcount() != sizeof(cfg)) { //gcount devuelve la cantidad de caracteres leidos y si pasa que no es igual al tamaño en bytes del cfg, algo raro esta pasando y retorna false
 		return false;
 	}
 	cfg.password[sizeof(cfg.password) - 1] = '\0';
 	cfg.respuesta1[sizeof(cfg.respuesta1) - 1] = '\0';
-	cfg.respuesta2[sizeof(cfg.respuesta2) - 1] = '\0';
+	cfg.respuesta2[sizeof(cfg.respuesta2) - 1] = '\0'; //pone en valor nulo los ultimos caracteres
 
 	if (cfg.password[0] == '\0' || cfg.respuesta1[0] == '\0' || cfg.respuesta2[0] == '\0') {
 		return false;
 	}
 	if (cfg.pregunta1 < 0 || cfg.pregunta1 >= 3 || cfg.pregunta2 < 0 || cfg.pregunta2 >= 3) {
+		return false; //retorna false si en las elecciones de opciones el valor es negativo o es mayor que lo esperado o el archivo esta corrupto
+	}
+	
+	if (cfg.pregunta1 != cfg.pregunta2) {
+		return true;
+	} else {
 		return false;
 	}
-	return cfg.pregunta1 != cfg.pregunta2;
 }
 
-bool GuardarConfigAdmin(const ConfigAdmin& cfg) {
+bool GuardarConfigAdmin(const ConfigAdmin& cfg) { //guarda la configuracion en el archivo
 	ofstream crear("config.dat", ios::binary | ios::trunc);
 	if (!crear.is_open()) {
 		return false;
@@ -87,13 +92,13 @@ Sistema::Sistema():m_venta(0, nullptr){
 
 vector<string> Sistema::ObtenerPreguntasSeguridad() {
 	return {
-		"\302\277Cu\303\241l era el nombre de tu primera mascota?",
-		"\302\277En qu\303\251 ciudad naciste?",
-		"\302\277Cu\303\241l es tu comida favorita?"
+		" Cual era el nombre de tu primera mascota?",
+		" En que ciudad naciste?",
+		" Cual es tu comida favorita?"
 	};
 }
 
-bool Sistema::existePasswordAdmin() {
+bool Sistema::existePasswordAdmin() {//verifica existencia
 	ConfigAdmin cfg;
 	return CargarConfigAdmin(cfg);
 }
@@ -113,21 +118,21 @@ bool Sistema::crearPasswordAdmin(const string& password, int pregunta1, const st
 	}
 
 	ConfigAdmin cfg = {};
-	CopiarCadenaFija(cfg.password, sizeof(cfg.password), password);
-	cfg.pregunta1 = pregunta1;
-	cfg.pregunta2 = pregunta2;
-	CopiarCadenaFija(cfg.respuesta1, sizeof(cfg.respuesta1), resp1Norm);
-	CopiarCadenaFija(cfg.respuesta2, sizeof(cfg.respuesta2), resp2Norm);
+	CopiarCadenaFija(cfg.password, sizeof(cfg.password), password);//(establece la ubi dentro del struct, calcula el espacio en bytes, lo que se va a copiar)
+	cfg.pregunta1 = pregunta1; 
+	cfg.pregunta2 = pregunta2;//asigna las preguntas elegidas (para el recupero)
+	CopiarCadenaFija(cfg.respuesta1, sizeof(cfg.respuesta1), resp1Norm); 
+	CopiarCadenaFija(cfg.respuesta2, sizeof(cfg.respuesta2), resp2Norm);//asigna las respuestas a las preguntas de respaldo
 
-	return GuardarConfigAdmin(cfg);
+	return GuardarConfigAdmin(cfg); //guarda la configuracion
 }
 
 bool Sistema::verificarPassword(const string& password) {
-	ConfigAdmin cfg;
-	if (!CargarConfigAdmin(cfg)) {
-		return false;
+	ConfigAdmin cfg; //instancia de struct
+	if (!CargarConfigAdmin(cfg)) { //verifica con ayuda del metodo CargarConfigAdmin todo lo necesario
+		return false; //Si hubo algun error, retorna false
 	}
-	return password == cfg.password;
+	return password == cfg.password; //en este caso si es true, ingresa. si la contraseña no es igual a la guardada, retorna false
 }
 
 bool Sistema::obtenerPreguntasConfiguradas(int& pregunta1, int& pregunta2) {
@@ -135,8 +140,8 @@ bool Sistema::obtenerPreguntasConfiguradas(int& pregunta1, int& pregunta2) {
 	if (!CargarConfigAdmin(cfg)) {
 		return false;
 	}
-	pregunta1 = cfg.pregunta1;
-	pregunta2 = cfg.pregunta2;
+	pregunta1 = cfg.pregunta1; 
+	pregunta2 = cfg.pregunta2;//copia pregunta 1 y 2 por referencia en la variable pasada
 	return true;
 }
 

@@ -68,7 +68,7 @@ cursor=31:0
 open=true
 [source]
 path=Sistema.cpp
-cursor=54:15
+cursor=143:33
 open=true
 [source]
 path=Stock.cpp

@@ -1,2 +1,2 @@
 1;camionero de algarrobo;Mate Algarrobo;11000;5
-2;Bombillon cincelado;Bombillones;21500;3
+2;Bombillon cincelado;Bombillones;21500;1
