@@ -236,7 +236,7 @@ void Sistema::DesuscribirCambioCategorias(int idObservador) {
 }
 
 void Sistema::NotificarCambioCategorias() {
-	// Copiamos la lista por si un observador se desuscribe durante la notificación
+	// Copiamos la lista por si un observador se desuscribe durante la notificacion
 	vector<ObservadorCategorias> copia = m_observadoresCategorias;
 	for (size_t i = 0; i < copia.size(); i++) {
 		if (copia[i].callback) {
@@ -405,35 +405,35 @@ bool Sistema::cantidadVentasMes(int contadorMeses[], double totalDineroMeses[]){
 	
 	return true;
 }
-
+//elimina una categoria
 int Sistema::EliminarCategoria (string categoria) {
-	Stock stock;
+	Stock stock;//instancio stock
 	
-	stock.CargarStock();
-	
+	stock.CargarStock();//carga en memoria los productos guardados en el archivo de stock
+	//elimina del stock todos los productos que pertenecen a la categoria recibida
 	int cantidad = stock.EliminarCategoria(categoria);
-	
+	//verifica que sea mayor a cero y guarda los productos que fueron eliminados
 	if(cantidad > 0) {
 		stock.GuardarStock();
 		ActualizarProductos();
-		NotificarCambioCategorias();
+		NotificarCambioCategorias();//notifica que se borro
 	}
 	
-	return cantidad;
+	return cantidad;//devuelve la cantidad de productos modificados
 }
 
 
 ///editar producto
 bool Sistema::BuscarProducto (int id, Producto & producto) {
-	return m_gestorProducto.BuscarProducto(id, producto);
+	return m_gestorProducto.BuscarProducto(id, producto);//delega la busqueda al gestor producto
 }
-
+//modifica los datos de un producto existente
 bool Sistema::EditarProducto (Producto & producto) {
-	if (m_gestorProducto.EditarProducto(producto)) {
-		ActualizarProductos();
-		NotificarCambioCategorias();
+	if (m_gestorProducto.EditarProducto(producto)) {//delega la edicion del producto a gestor producto
+		ActualizarProductos();//actualiza la lista de producto con los datos modificados
+		NotificarCambioCategorias();//notifica que se actualizo
 		return true;
 	}
-	return false;
+	return false;//si no se pudo editar el producto, devuelve false
 }
 
