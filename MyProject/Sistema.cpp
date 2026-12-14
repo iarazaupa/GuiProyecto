@@ -38,7 +38,7 @@ string NormalizarRespuesta(const string& texto) {
 }
 
 void CopiarCadenaFija(char* destino, size_t tamDestino, const string& origen) {
-	memset(destino, 0, tamDestino); //funcion para esteblecer `limpiar` valores en la direccion de destino con el tamaño ya definido en `tamDestino`
+	memset(destino, 0, tamDestino); //funcion para establecer `limpiar` valores en la direccion de destino con el tamaño ya definido en `tamDestino`
 	strncpy(destino, origen.c_str(), tamDestino - 1);  //copia los caracteres desde origen hasta destino
 	destino[tamDestino - 1] = '\0'; //verifica que el ultimo caracter sea el fin de la cadena en c++
 }
@@ -145,6 +145,7 @@ bool Sistema::obtenerPreguntasConfiguradas(int& pregunta1, int& pregunta2) {
 	return true;
 }
 
+//verifica si las respuestas puestas en olvidar contraseña son iguales a las establecidas anteriormente
 bool Sistema::verificarRespuestasSeguridad(const string& respuesta1, const string& respuesta2) {
 	ConfigAdmin cfg;
 	if (!CargarConfigAdmin(cfg)) {
@@ -154,7 +155,9 @@ bool Sistema::verificarRespuestasSeguridad(const string& respuesta1, const strin
 	       NormalizarRespuesta(respuesta2) == cfg.respuesta2;
 }
 
+//actualiza la contraseña de administrador 
 bool Sistema::actualizarPasswordAdmin(const string& nuevaPassword) {
+	//verifica si nuevaPassword no es nulo o es >= 20
 	if (nuevaPassword.empty() || nuevaPassword.size() >= 20) {
 		return false;
 	}
@@ -166,8 +169,7 @@ bool Sistema::actualizarPasswordAdmin(const string& nuevaPassword) {
 	return GuardarConfigAdmin(cfg);
 }
 
-// ---------------- PASSWORD ADMIN ----------------
-
+//actualiza los productos en el vector
 void Sistema::ActualizarProductos() {
 	m_listaProductos = m_gestorProducto.CargarLista();
 }
@@ -177,52 +179,43 @@ void Sistema::ActualizarProductos() {
 ///Funcion agregar cliente
 bool Sistema::agregarCliente (int id, string nombre, string email, string telefono) {
 	
-	if (m_gestor.existeID(id)) {
+	if (m_gestor.existeID(id)) { //verifica si existe el cliente
 		return false;
 	} else {
-		
-		Cliente c(id, nombre, email, telefono);
-		c.guardarArchivo();
+		//si no esta creado
+		Cliente c(id, nombre, email, telefono); //crea una instancia de cliente
+		c.guardarArchivo(); //guarda el cliente en el archivo
 		
 		return true;
 	}
 }
 
-
 ///funcion para buscar cliente
 Cliente Sistema::BuscarCliente(int Dni){
+	Cliente encontrado = m_gestor.buscarCliente(Dni); //crea una instancia de cliente y lo busca por el dni
 	
-	Cliente encontrado = m_gestor.buscarCliente(Dni);
-	
-	if (encontrado.GetID() != 0) {
-		
+	if (encontrado.GetID() != 0) { //si el dni es distinto de cero
+		//retorna el cliente encontrado
 		return encontrado;
-		
-	}
-	else {
-		Cliente noEncontrado(0, "", "", "");
-		return noEncontrado;
+	} else {
+		Cliente noEncontrado(0, "", "", ""); //si no lo encontro crea una instancia de cliente vacio
+		return noEncontrado; //retorna el cliente vacio
 	}
 }
 
-
 ///Funcion buscar dni para vender
 bool Sistema::verificarDniVenta(int dni) {
-	
 	Cliente clienteVenta = m_gestor.buscarCliente(dni);
 	
 	if (clienteVenta.GetID() == 0) {
 		return false;
-	}else{
+	}else {
 		return true;
 	}
-
 }
 
-///funciones para realizar una venta
-
-vector<string> Sistema::ObtenerCategorias()
-{
+//guarda las categorias en un vector
+vector<string> Sistema::ObtenerCategorias() {
 	return m_gestorProducto.CargarCategorias();
 }
 
@@ -252,130 +245,119 @@ void Sistema::NotificarCambioCategorias() {
 	}
 }
 
+//busca un producto por el id y retorna el producto
 Producto* Sistema::BuscarProducto(int idProducto) {
-	
 	for (int i = 0; i < m_listaProductos.size(); i++) {
-		
 		if (m_listaProductos[i].GetID() == idProducto) {
-			
+			//retorna la direccion de memoria donde esta el producto
 			return &m_listaProductos[i];
 		}
 	}
 	
-	return NULL;
+	return nullptr;
 }
 
+//retorna true cuando es mayor que 0
 bool Sistema::CantidadValida (int cantidad) {
 	return cantidad > 0;
 }
 
-
-int Sistema::ObtenerCantidadProductoEnVenta (Venta & venta, int idProducto) {
-	vector<DetalleVenta> detalles = venta.GetDetalles();
+//retorna la cantidad de un producto agregado en la venta
+int Sistema::ObtenerCantidadProductoEnVenta (Venta &venta, int idProducto) {
+	vector<DetalleVenta> detalles = venta.GetDetalles(); //crea un vector y lo carga con los detalles de la venta
 	
-	for(int i = 0; i < detalles.size(); i++)
-	{
-		if(detalles[i].GetProducto()->GetID() == idProducto)
-		{
-			return detalles[i].GetCantidad();
+	for(int i = 0; i < detalles.size(); i++) { //recorre el vector
+		if(detalles[i].GetProducto()->GetID() == idProducto) { //busca el producto por el id
+			return detalles[i].GetCantidad(); //si lo encuentra retorna la cantidad de ese producto
 		}
 	}
-	
 	return 0;
 }
 
-bool Sistema::HayStockDisponible (Venta & venta, Producto * producto, int cantidad) {
-	if(producto == NULL)
-	{
+//retorna true si hay stock disponible para poder seguir agregando al carrito
+bool Sistema::HayStockDisponible (Venta &venta, Producto *producto, int cantidad) {
+	if(producto == NULL) {
 		return false;
 	}
-
+	//guarda la cantidad de productos que ya hay en el carrito
 	int cantidadEnVenta = ObtenerCantidadProductoEnVenta(venta, producto->GetID());
-
-	return (cantidad + cantidadEnVenta)
-		<= producto->GetStock();
+	//verifica que la cantidad que pide + la que hay en el carrito sea menor o igual al stock de la tienda
+	return (cantidad + cantidadEnVenta) <= producto->GetStock();
 }
 
-bool Sistema::AgregarProductoAVenta (Venta & venta, Producto * producto, int cantidad) {
-	if(producto == NULL)
-	{
+//retorna true si se pudo agregar un producto a la venta 
+bool Sistema::AgregarProductoAVenta (Venta &venta, Producto *producto, int cantidad) {
+	if(producto == NULL){
 		return false;
 	}
 	
-	if(!CantidadValida(cantidad))
-	{
+	if(!CantidadValida(cantidad)){
 		return false;
 	}
 	
-	if(!HayStockDisponible(venta, producto, cantidad))
-	{
+	if(!HayStockDisponible(venta, producto, cantidad)){
 		return false;
 	}
 	
 	venta.AgregarProducto(producto, cantidad);
-	
 	return true;
 }
 
-bool Sistema::QuitarProductoDeVenta (Venta & venta, int idProducto, int cantidad) {
+//retorna true si se pudo quitar un producto de la venta 
+bool Sistema::QuitarProductoDeVenta (Venta &venta, int idProducto, int cantidad) {
 	return venta.QuitarProducto(idProducto, cantidad);
 }
 
-bool Sistema::ConfirmarVenta (Venta & venta) {
-	venta.ConfirmarVenta();
-	
+//confirma la venta realizada
+bool Sistema::ConfirmarVenta (Venta &venta) {
+	venta.ConfirmarVenta();	
 	return true;
 }
 
-///Funcion Listar Clientes
+///retorna true si el vector de clientes no esta vacio
 bool Sistema::ListarClientes(vector<Cliente> &clientes) {
-	
 	Cliente c;
-	clientes = c.cargarLista();
+	clientes = c.cargarLista(); //carga los clientes en el vector
 	
-	return !clientes.empty();
+	return !clientes.empty(); //verifica si el vector esta vacio
 }
 
-///Ver stock
+///retorna true si el vector de productos no esta vacio
 bool Sistema::ListarProductos(vector<Producto> &productos) {
-	
 	Producto p;
-	productos = p.CargarLista();
+	productos = p.CargarLista(); //carga los productos en el vector
 	
-	return !productos.empty();
+	return !productos.empty(); //verifica si el vector esta vacio
 }
 
 ///Funcion Modificar Cliente
 bool Sistema::ModificarCliente(int dni, string nombre, string email, string telefono) {
-	Cliente cliente = BuscarCliente(dni);
+	Cliente cliente = BuscarCliente(dni); //busca el cliente por el dni
 	
-	if (cliente.GetID() == 0) {
+	if (cliente.GetID() == 0) { 
 		return false;
 	} 
-	return m_gestor.modificarCliente(dni,nombre,email,telefono);
+	return m_gestor.modificarCliente(dni,nombre,email,telefono); //si lo encuentra modifica el cliente
 }
 
-/// -------------- FUNCIONES ADMIN -------------- ///
-
-//Agregar Producto
+//Agregar Producto al stock
 bool Sistema::AgregarProductoAdmin(int id, int stock, string nombre, string categoria, double precio) {
+	Producto p(id,nombre,categoria,precio,stock); //crea un producto y lo rellena con los atributos de la funcion
 	
-	Producto p(id,nombre,categoria,precio,stock);
-	
-	if (p.GuardarEnArchivo()) {
-		ActualizarProductos();
+	if (p.GuardarEnArchivo()) { //si se pudo guardar en el archivo
+		ActualizarProductos(); //actualiza todos los productos
 		NotificarCambioCategorias();
-		return true;
+		return true; 
 	}
 	return false;
 }
 
-//Quitar Producto
+//Quitar Producto del stock
 bool Sistema::QuitarProductoAdmin(int idProducto) {
-	m_stock.CargarStock();
-	if (m_stock.EliminarProducto(idProducto)) {
-		m_stock.GuardarStock();
-		ActualizarProductos();
+	m_stock.CargarStock(); //carga el stock
+	if (m_stock.EliminarProducto(idProducto)) { //si se elimina el producto 
+		m_stock.GuardarStock(); //guarda todo el stock
+		ActualizarProductos(); //actualiza los productos
 		NotificarCambioCategorias();
 		return true;
 	} else {
@@ -383,42 +365,40 @@ bool Sistema::QuitarProductoAdmin(int idProducto) {
 	}
 }
 
-//Ver Ventas
+//Ver Ventas 
 vector<Venta> Sistema::VerVentas() {
-	vector<Venta> ventas = m_venta.CargarVentas();
-	return ventas;
+	vector<Venta> ventas = m_venta.CargarVentas(); //carga las ventas en un vector
+	return ventas; //retorna el vector
 }
 
 //Ver productos con stock bajo
 vector<Producto> Sistema::StockBajo() {
-	m_stock.CargarStock();
-	return m_stock.VerificarStockBajo();
+	m_stock.CargarStock(); //carga todo el stock
+	return m_stock.VerificarStockBajo(); //retorna el vector con el stock bajo
 }
 
-
 ///cantidad de ventas por mes
-bool Sistema::cantidadVentasMes(int contadorMeses[], double totalDineroMeses[])
-{
-	Venta v(0, nullptr);
-	vector<Venta> ventas = v.CargarVentas();
+bool Sistema::cantidadVentasMes(int contadorMeses[], double totalDineroMeses[]){
+	Venta v(0, nullptr); //crea una instancia de ventas
+	vector<Venta> ventas = v.CargarVentas(); //carga las ventas en un vector
 	
-	if (ventas.empty())
+	if (ventas.empty()) //si el vector esta vacio
 		return false;
 	
-	for (int i = 0; i < 12; i++) {
+	for (int i = 0; i < 12; i++) { //le asigna 0 a contadorMeses y a totalDineroMeses
 		contadorMeses[i] = 0;
 		totalDineroMeses[i] = 0;
 	}
 	
-	for (auto &venta : ventas) {
-		string fecha = venta.Getfecha();
+	for (auto &venta : ventas) { //contador de mes de la venta
+		string fecha = venta.Getfecha(); //obtiene la fecha 
 		
-		if (fecha.length() >= 6) {
-			int mes = stoi(fecha.substr(3,2));
+		if (fecha.length() >= 6) { 
+			int mes = stoi(fecha.substr(3,2)); //convierte el string a int
 			
-			if (mes >= 1 && mes <= 12) {
-				contadorMeses[mes-1]++;
-				totalDineroMeses[mes-1] += venta.Gettotal();
+			if (mes >= 1 && mes <= 12) { 
+				contadorMeses[mes-1]++; //cuenta los meses del año
+				totalDineroMeses[mes-1] += venta.Gettotal(); //suma el total de la venta en el mes
 			}
 		}
 	}
