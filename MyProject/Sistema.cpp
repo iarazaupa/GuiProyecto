@@ -13,7 +13,7 @@
 using namespace std;
 
 namespace {
-
+//
 struct ConfigAdmin {
 	char password[20];
 	int pregunta1;
