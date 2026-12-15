@@ -1,0 +1,4 @@
+1;Mate Imperial;Mates de Calabaza;21500;19
+2;Mate Criollo;Mates de Calabaza;16000;1
+4325;Bombilla Cincelada;Bombillas;21500;12
+4;Bombilla pico de loro;Bombillas;4500;7
