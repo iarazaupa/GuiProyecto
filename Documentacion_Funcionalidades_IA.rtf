@@ -5,29 +5,25 @@
 \cf3\b0\fs20 Proyecto: GuiProyecto | Generado como documentaci\'f3n de soporte t\'e9cnico\par
 \cf0\fs22\par
 
-\cf1\b\fs26 1. Sincronizaci\'f3n de Categor\'edas mediante el Patr\'f3n Observador\par
+\cf1\b\fs26 1. Sincronizaci\'f3n Autom\'e1tica de Categor\'edas entre Ventanas\par
 \cf0\b0\fs22\par
 
-\b Prop\'f3sito y Motivaci\'f3n\b0\par
-En una aplicaci\'f3n de escritorio con m\'faltiples ventanas abiertas de forma simult\'e1nea, modificar los datos en una vista (por ejemplo, agregar, editar o eliminar un producto y sus categor\'edas) puede dejar desactualizada la informaci\'f3n mostrada en otras ventanas.\par
-Para resolver este problema sin acoplar la l\'f3gica de negocio (\f1 Sistema\f0 ) a las clases de la interfaz gr\'e1fica (\f1 wxWidgets\f0 ), se implement\'f3 el \b patr\'f3n de dise\'f1o Observador (Observer)\b0 . De este modo, \f1 Sistema\f0  act\'faa como sujeto observable que notifica autom\'e1ticamente a las vistas suscriptas cada vez que se produce un cambio en las categor\'edas.\par
+\b El problema que resuelve\b0\par
+En una aplicaci\'f3n con varias ventanas abiertas al mismo tiempo (por ejemplo, \i Agregar Producto\i0  y \i Editar Producto\i0 ), si el usuario agrega o modifica una categor\'eda en una ventana, las dem\'e1s ventanas abiertas quedar\'edan mostrando datos desactualizados.\par
+Una soluci\'f3n directa ser\'eda que la clase \f1 Sistema\f0  tuviera punteros a todas las ventanas y las llamara una por una para refrescarlas. Sin embargo, eso generar\'eda un acoplamiento innecesario: \f1 Sistema\f0  (la l\'f3gica del programa) tendr\'eda que conocer todas las clases de la interfaz gr\'e1fica.\par
 
-\b Implementaci\'f3n en Sistema (Sistema.h / Sistema.cpp)\b0\par
-\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\f1 SuscribirCambioCategorias(const function<void()>& callback)\f0 : Registra una funci\'f3n \i callback\i0  en \f1 m_observadoresCategorias\f0  y retorna un identificador \'fanico (\f1 id\f0 ) generado mediante \f1 m_siguienteIdObservador++\f0 . Si el \i callback\i0  es nulo, retorna \f1 -1\f0 .\par
-{\pntext\f0\'B7\tab}\f1 DesuscribirCambioCategorias(int idObservador)\f0 : Elimina de \f1 m_observadoresCategorias\f0  el observador correspondiente al \f1 idObservador\f0  recibido.\par
-{\pntext\f0\'B7\tab}\f1 NotificarCambioCategorias()\f0 : M\'e9todo privado invocado internamente por \f1 Sistema\f0  cuando se modifican las categor\'edas. Realiza una copia del vector \f1 m_observadoresCategorias\f0  antes de iterar y ejecutar cada \i callback\i0 , evitando errores si alg\'fan observador se desuscribe durante la notificaci\'f3n.\par
+\b La soluci\'f3n: Lista de avisos mediante callbacks\b0\par
+En lugar de usar herencia y polimorfismo, se resolvi\'f3 usando \b callbacks\b0  (funciones guardadas como variables mediante \f1 std::function<void()>\f0  y expresiones \i lambda\i0 ). Cada ventana, al abrirse, le deja a \f1 Sistema\f0  la funci\'f3n que debe ejecutar para refrescarse, y \f1 Sistema\f0  la guarda en un \f1 vector\f0  (\f1 m_observadoresCategorias\f0 ).\par
+El funcionamiento se divide en 3 pasos:\par
+\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\b 1. Suscribirse (\f1 SuscribirCambioCategorias\f0 ):\b0  Cuando se abre una ventana (en su constructor), le pasa a \f1 Sistema\f0  una funci\'f3n \i lambda\i0  con lo que necesita hacer para actualizarse (por ejemplo, \f1 CargarCategorias()\f0 ). \f1 Sistema\f0  la guarda en su lista y le devuelve un n\'famero de \f1 id\f0  \'fanico (como un ticket) para identificarla.\par
+{\pntext\f0\'B7\tab}\b 2. Notificar (\f1 NotificarCambioCategorias\f0 ):\b0  Cada vez que en \f1 Sistema\f0  se agrega, borra o actualiza un producto o categor\'eda, \f1 Sistema\f0  recorre su lista y ejecuta todas las funciones guardadas. De este modo, todas las ventanas abiertas se actualizan solas al instante sin que \f1 Sistema\f0  sepa qu\'e9 ventanas son.\par
+{\pntext\f0\'B7\tab}\b 3. Desuscribirse (\f1 DesuscribirCambioCategorias\f0 ):\b0  Cuando una ventana se cierra (en su destructor \f1 ~\f0 ), usa el \f1 id\f0  que guard\'f3 para pedirle a \f1 Sistema\f0  que la borre de la lista. Esto es fundamental: si la ventana se destruye de la memoria pero sigue en la lista, \f1 Sistema\f0  intentar\'eda actualizar una ventana que ya no existe y el programa fallar\'eda.\par
 \pard\sa200\sl276\slmult1\par
 
-\b Integraci\'f3n en las Ventanas de la Interfaz\b0\par
-Cada ventana interesada en reaccionar a cambios de categor\'edas sigue el mismo ciclo de vida:\par
-\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\b Suscripci\'f3n (en el constructor):\b0  Se registra una expresi\'f3n \i lambda\i0  que actualiza los controles visuales correspondientes y se almacena el identificador devuelto en \f1 m_idObservadorCategorias\f0 .\par
-{\pntext\f0\'B7\tab}\b Desuscripci\'f3n (en el destructor):\b0  Se llama a \f1 DesuscribirCambioCategorias(m_idObservadorCategorias)\f0  verificando que \f1 m_sistema != nullptr\f0  y \f1 m_idObservadorCategorias != -1\f0 . Esto evita que \f1 Sistema\f0  intente invocar un \i callback\i0  sobre una ventana ya destruida (previniendo punteros colgantes).\par
-\pard\sa200\sl276\slmult1\par
-
-\b Ventanas suscriptas:\b0\par
-\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\f1 HijaAggProductoAdmin.cpp\f0 : Actualiza el selector de categor\'edas (\f1 CargarCategorias()\f0 ).\par
-{\pntext\f0\'B7\tab}\f1 HijaEditarProducto.cpp\f0 : Actualiza el selector de categor\'edas (\f1 CargarCategorias()\f0 ) y la tabla de productos (\f1 CargarTabla()\f0 ).\par
-{\pntext\f0\'B7\tab}\f1 HijaMVAggProductoVend.cpp\f0 : Actualiza el selector de categor\'edas (\f1 CargarCategorias()\f0 ) y la grilla de productos (\f1 CargarGrillaProductos()\f0 ).\par
+\b Ventanas que utilizan este mecanismo:\b0\par
+\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\f1 HijaAggProductoAdmin.cpp\f0 : Al recibir el aviso, ejecuta \f1 CargarCategorias()\f0 .\par
+{\pntext\f0\'B7\tab}\f1 HijaEditarProducto.cpp\f0 : Al recibir el aviso, ejecuta \f1 CargarCategorias()\f0  y \f1 CargarTabla()\f0 .\par
+{\pntext\f0\'B7\tab}\f1 HijaMVAggProductoVend.cpp\f0 : Al recibir el aviso, ejecuta \f1 CargarCategorias()\f0  y \f1 CargarGrillaProductos()\f0 .\par
 \pard\sa200\sl276\slmult1\par
 
 \cf1\b\fs26 2. Sistema Centralizado de Estilos y Dise\'f1o de Interfaz (EstilosUI)\par
