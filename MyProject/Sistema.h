@@ -45,56 +45,26 @@ public:
 	bool ListarClientes(vector<Cliente> &clientes);
 	bool ListarProductos(vector<Producto> &productos);
 	
-	
-	// Obtener categorías disponibles
 	vector<string> ObtenerCategorias();
-	// Suscripción para refrescar vistas cuando cambian productos o categorías
+	// Suscripcionn para refrescar vistas cuando cambian productos o categorías
 	int SuscribirCambioCategorias(const function<void()>& callback);
 	void DesuscribirCambioCategorias(int idObservador);
-	// Buscar producto por ID
 	Producto* BuscarProducto(int idProducto);
-	// Verificar si la cantidad ingresada es válida
 	bool CantidadValida(int cantidad);
-	// Obtener cantidad de ese producto que ya está dentro de la venta
 	int ObtenerCantidadProductoEnVenta(Venta& venta,int idProducto);
-	// Verificar que haya stock suficiente
 	bool HayStockDisponible(Venta& venta,Producto* producto,int cantidad);
-	// Agregar producto a la venta
 	bool AgregarProductoAVenta(Venta& venta,Producto* producto,int cantidad);
-	// Quitar producto de la venta
 	bool QuitarProductoDeVenta(Venta& venta,int idProducto,int cantidad);
-	// Confirmar la venta
 	bool ConfirmarVenta(Venta& venta);
-	
 	void ActualizarProductos();
-	
 	bool ModificarCliente(int dni, string nombre, string email, string telefono);
-	
 	bool verificarDniVenta(int dni);
-	
-	///Metodos del Menu ADMIN
-	
-	//Agregar Producto
 	bool AgregarProductoAdmin(int id, int stock, string nombre, string categoria, double precio);
-	
-	//Quitar Producto
 	bool QuitarProductoAdmin(int idProducto);
-	
-	//Ver Ventas
 	vector<Venta> VerVentas();
-	///cant de ventas por mes
 	bool cantidadVentasMes(int contadorMeses[], double totalDineroMeses[]);
-	
-	
-	//Ver Stock Bajo
 	vector<Producto> StockBajo();
-	
-	///eliminar categoria
-	//devuelve cant de productos afectados
 	int EliminarCategoria(string categoria);
-	//aca llamar a "vector<string> ObtenerCategorias();"
-	
-	///editar productos Admin
 	bool BuscarProducto(int id, Producto &producto);
 	bool EditarProducto(Producto &producto);
 };

@@ -21,17 +21,13 @@ public:
 	string getNombre();
 	string getEmail();
 	string getTelefono();
-	
 	void setID(int id);
 	void setNombre(string nombre);
 	void setTelefono(string telefono);
 	void setEmail(string email);
-	
-	
 	void guardarArchivo();
 	vector<Cliente> cargarLista();
 	Cliente buscarCliente(int id);
-	
 	bool existeID(int id);
 	bool modificarCliente(int idActual, string nuevoNombre, string nuevoEmail, string nuevoTelefono);
 };

@@ -21,22 +21,18 @@ private:
 	vector<int> m_cantidadesProductos;
 	
 public:
-	//constructor
 	Venta(int ID, Cliente* cliente);
 	
-	//logica principal
 	bool AgregarProducto(Producto* producto, int cantidad);
 	bool QuitarProducto(int IDProducto,int cantidad);
 	void CalcularTotal();
 	void ConfirmarVenta();
-	
 	double Gettotal();
 	int GetID();
 	Cliente* GetCliente();
 	vector<DetalleVenta> GetDetalles();
 	string Getfecha();
 	string ObtenerFechaActual();
-	
 	vector<string> GetNombresProductos();
 	vector<int> GetCantidadesProductos();
 	void GuardarEnArchivos();

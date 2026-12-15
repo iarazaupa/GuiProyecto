@@ -15,7 +15,6 @@ public:
 	bool DisminuirCantidad(int cantidad);
 	void SetCantidad(int cantidad);
 	double CalcularSubtotal();
-
 };
 
 #endif

@@ -21,24 +21,15 @@ public:
 	string GetNombre();
 	double GetPrecio();
 	int GetStock();
-	
-
 	void SetNombre(string nombre);
 	void SetPrecio(double precio);
 	void SetCategoria(string categoria);
 	void setStock(int stockNuevo);
-	
-	//logica de negocios
 	void AumentarStock(int cantidad);
 	bool DisminuirStock(int cantidad);
 	bool HayStock(int cantidad);
-	
 	string GetCategoria();
-	
-	///carga categoria
 	vector<string> CargarCategorias();
-	
-	//Archivo
 	bool GuardarEnArchivo();
 	void GuardarLista(vector<Producto>& productos);
 	vector <Producto> CargarLista();
