@@ -1,0 +1,58 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang3082{\fonttbl{\f0\fnil\fcharset0 Segoe UI;}{\f1\fnil\fcharset0 Consolas;}}
+{\colortbl ;\red30\green58\blue138;\red55\green65\blue81;\red107\green114\blue128;}
+\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\cf1\b\f0\fs32 Documentaci\'f3n T\'e9cnica de Funcionalidades\par
+\cf3\b0\fs20 Proyecto: GuiProyecto | Generado como documentaci\'f3n de soporte t\'e9cnico\par
+\cf0\fs22\par
+
+\cf1\b\fs26 1. Sincronizaci\'f3n de Categor\'edas mediante el Patr\'f3n Observador\par
+\cf0\b0\fs22\par
+
+\b Prop\'f3sito y Motivaci\'f3n\b0\par
+En una aplicaci\'f3n de escritorio con m\'faltiples ventanas abiertas de forma simult\'e1nea, modificar los datos en una vista (por ejemplo, agregar, editar o eliminar un producto y sus categor\'edas) puede dejar desactualizada la informaci\'f3n mostrada en otras ventanas.\par
+Para resolver este problema sin acoplar la l\'f3gica de negocio (\f1 Sistema\f0 ) a las clases de la interfaz gr\'e1fica (\f1 wxWidgets\f0 ), se implement\'f3 el \b patr\'f3n de dise\'f1o Observador (Observer)\b0 . De este modo, \f1 Sistema\f0  act\'faa como sujeto observable que notifica autom\'e1ticamente a las vistas suscriptas cada vez que se produce un cambio en las categor\'edas.\par
+
+\b Implementaci\'f3n en Sistema (Sistema.h / Sistema.cpp)\b0\par
+\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\f1 SuscribirCambioCategorias(const function<void()>& callback)\f0 : Registra una funci\'f3n \i callback\i0  en \f1 m_observadoresCategorias\f0  y retorna un identificador \'fanico (\f1 id\f0 ) generado mediante \f1 m_siguienteIdObservador++\f0 . Si el \i callback\i0  es nulo, retorna \f1 -1\f0 .\par
+{\pntext\f0\'B7\tab}\f1 DesuscribirCambioCategorias(int idObservador)\f0 : Elimina de \f1 m_observadoresCategorias\f0  el observador correspondiente al \f1 idObservador\f0  recibido.\par
+{\pntext\f0\'B7\tab}\f1 NotificarCambioCategorias()\f0 : M\'e9todo privado invocado internamente por \f1 Sistema\f0  cuando se modifican las categor\'edas. Realiza una copia del vector \f1 m_observadoresCategorias\f0  antes de iterar y ejecutar cada \i callback\i0 , evitando errores si alg\'fan observador se desuscribe durante la notificaci\'f3n.\par
+\pard\sa200\sl276\slmult1\par
+
+\b Integraci\'f3n en las Ventanas de la Interfaz\b0\par
+Cada ventana interesada en reaccionar a cambios de categor\'edas sigue el mismo ciclo de vida:\par
+\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\b Suscripci\'f3n (en el constructor):\b0  Se registra una expresi\'f3n \i lambda\i0  que actualiza los controles visuales correspondientes y se almacena el identificador devuelto en \f1 m_idObservadorCategorias\f0 .\par
+{\pntext\f0\'B7\tab}\b Desuscripci\'f3n (en el destructor):\b0  Se llama a \f1 DesuscribirCambioCategorias(m_idObservadorCategorias)\f0  verificando que \f1 m_sistema != nullptr\f0  y \f1 m_idObservadorCategorias != -1\f0 . Esto evita que \f1 Sistema\f0  intente invocar un \i callback\i0  sobre una ventana ya destruida (previniendo punteros colgantes).\par
+\pard\sa200\sl276\slmult1\par
+
+\b Ventanas suscriptas:\b0\par
+\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\f1 HijaAggProductoAdmin.cpp\f0 : Actualiza el selector de categor\'edas (\f1 CargarCategorias()\f0 ).\par
+{\pntext\f0\'B7\tab}\f1 HijaEditarProducto.cpp\f0 : Actualiza el selector de categor\'edas (\f1 CargarCategorias()\f0 ) y la tabla de productos (\f1 CargarTabla()\f0 ).\par
+{\pntext\f0\'B7\tab}\f1 HijaMVAggProductoVend.cpp\f0 : Actualiza el selector de categor\'edas (\f1 CargarCategorias()\f0 ) y la grilla de productos (\f1 CargarGrillaProductos()\f0 ).\par
+\pard\sa200\sl276\slmult1\par
+
+\cf1\b\fs26 2. Sistema Centralizado de Estilos y Dise\'f1o de Interfaz (EstilosUI)\par
+\cf0\b0\fs22\par
+
+\b Prop\'f3sito y Motivaci\'f3n\b0\par
+El m\'f3dulo \f1 EstilosUI\f0  centraliza toda la apariencia visual de la aplicaci\'f3n en un \'fanico espacio de nombres, evitando repetir configuraciones de colores, fuentes y tama\'f1os en cada ventana de \f1 wxWidgets\f0 . Esto garantiza coherencia visual en todo el sistema y facilita el mantenimiento.\par
+
+\b Tipograf\'eda y Jerarqu\'eda Visual\b0\par
+Define funciones que estandarizan la fuente \f1 Segoe UI\f0  en distintos tama\'f1os y pesos seg\'fan su rol: \f1 FuenteTitulo()\f0  (16pt negrita), \f1 FuenteSubtitulo()\f0  (11pt negrita), \f1 FuenteCuerpo()\f0  (10pt normal), \f1 FuenteCuerpoNegrita()\f0  (10pt negrita), \f1 FuentePequenia()\f0  (9pt normal) y \f1 FuenteTablaHeader()\f0  (9pt negrita).\par
+
+\b Estilizaci\'f3n de Ventanas, Contenedores y Textos\b0\par
+\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\f1 AplicarTemaVentana(wxWindow* win, const wxString& titulo)\f0 : Aplica el color de fondo, color de texto principal, fuente base y t\'edtulo de la ventana.\par
+{\pntext\f0\'B7\tab}\f1 EstilizarCard(wxWindow* panel)\f0 : Da formato de tarjeta/superficie a paneles contenedores.\par
+{\pntext\f0\'B7\tab}\f1 EstilizarTitulo()\f0 , \f1 EstilizarSubtitulo()\f0  y \f1 EstilizarEtiqueta()\f0 : Aplican la tipograf\'eda y colores correspondientes heredando el fondo del contenedor padre.\par
+{\pntext\f0\'B7\tab}\f1 EstilizarCampo()\f0  y \f1 EstilizarCombo()\f0 : Configuran cajas de texto (\f1 wxTextCtrl\f0 ) con \i placeholder\i0  y desplegables (\f1 wxComboBox\f0 ) con altura m\'ednima uniforme de 30px.\par
+\pard\sa200\sl276\slmult1\par
+
+\b Botones Planos con Efecto Hover\b0\par
+A trav\'e9s de la funci\'f3n interna \f1 ConfigurarBotonPlano()\f0 , se eliminan los bordes nativos del sistema operativo (\f1 wxBORDER_NONE\f0 ), se asigna cursor tipo mano (\f1 wxCURSOR_HAND\f0 ) y se vinculan eventos de rat\'f3n (\f1 wxEVT_ENTER_WINDOW\f0  y \f1 wxEVT_LEAVE_WINDOW\f0 ) para cambiar el color de fondo al pasar el cursor.\par
+Se exponen variantes sem\'e1nticas: \f1 EstilizarBotonPrimario()\f0 , \f1 EstilizarBotonExito()\f0 , \f1 EstilizarBotonPeligro()\f0  (con opci\'f3n s\'f3lida o suave), \f1 EstilizarBotonSecundario()\f0  y \f1 EstilizarBotonSutil()\f0 .\par
+
+\b Tablas Inteligentes y Responsivas (wxGrid)\b0\par
+\pard{\pntext\f0\'B7\tab}{\*\pn\pnlvlblt\pnf0\pnindent0{\pntxtb\'B7}}\fi-360\li720\sa120\sl276\slmult1\f1 EstilizarTabla(wxGrid* grid, bool soloLectura)\f0 : Configura selecci\'f3n por fila completa, oculta la columna de n\'famero de fila, desactiva el redimensionamiento manual de filas/grilla y estiliza encabezados y celdas.\par
+{\pntext\f0\'B7\tab}\f1 AjustarTabla(wxGrid* grid, colsDerecha, colAlertaStock, umbralAlerta)\f0 : Aplica filas alternadas tipo cebra, alinea columnas num\'e9ricas a la derecha y resalta autom\'e1ticamente en color de alerta las celdas cuyo stock sea menor o igual al umbral indicado.\par
+{\pntext\f0\'B7\tab}\b Redimensionamiento proporcional autom\'e1tico:\b0  Mediante \f1 ExpandirColumnasAlAncho()\f0 , \f1 AnchosBaseTablas()\f0  y referencias d\'e9biles (\f1 wxWeakRef<wxGrid>\f0 ), la tabla escucha el evento \f1 wxEVT_SIZE\f0  y distribuye proporcionalmente el espacio sobrante entre las columnas cuando la ventana se agranda, limpiando su registro al destruirse (\f1 wxEVT_DESTROY\f0 ).\par
+\pard\sa200\sl276\slmult1\par
+}
